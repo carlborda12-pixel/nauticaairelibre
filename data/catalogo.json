@@ -1,0 +1,2345 @@
+{
+ "productos": [
+  {
+   "codigo": "C1",
+   "nombre": "G1 165",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C2",
+   "nombre": "G1 170",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C3",
+   "nombre": "G1 540",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C4",
+   "nombre": "Bermuda 180",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C5",
+   "nombre": "Eclipse 17 Sport",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C6",
+   "nombre": "Eclipse 18 Sport",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "U1",
+   "nombre": "Usadas",
+   "categoria": "Usadas"
+  },
+  {
+   "codigo": "O1",
+   "nombre": "Otro",
+   "categoria": "Otro"
+  },
+  {
+   "codigo": "C7",
+   "nombre": "ECLIPSE 24SS",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C8",
+   "nombre": "GEUNA 540 BASE",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C9",
+   "nombre": "GEUNA 540 FULL",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C10",
+   "nombre": "GEUNA 165 VERSION STANDAR",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C11",
+   "nombre": "GEUNA 165 VERSION FULL",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C12",
+   "nombre": "GEUNA 170 (CON TORRE)",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C13",
+   "nombre": "GEUNA 185",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C14",
+   "nombre": "GEUNA 212 SUPREME (SIN TORRE)",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C15",
+   "nombre": "FISHING 6.0",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C16",
+   "nombre": "FISHING 7.0",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C17",
+   "nombre": "PRO FISHING",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C18",
+   "nombre": "ECLIPSE 16",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C19",
+   "nombre": "ECLIPSE 17",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C20",
+   "nombre": "ECLIPSE 19",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C21",
+   "nombre": "ECLIPSE 17 SS ESTANDAR",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C22",
+   "nombre": "ECLIPSE 17 SS FULL",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C23",
+   "nombre": "ECLIPSE 19 SS CON Y SIN BAÑO - ESTANDAR",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C24",
+   "nombre": "ECLIPSE 19 SS CON Y SIN BAÑO - FULL",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C25",
+   "nombre": "ECLIPSE 19 CUDDY ESTANDAR",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C26",
+   "nombre": "ECLIPSE 19 SS CUDDY FULL",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C27",
+   "nombre": "ECLIPSE 21 SS ESTANDAR",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C28",
+   "nombre": "ECLIPSE 21 SS FULL",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C29",
+   "nombre": "ECLIPSE 21 SS CUDDY ESTANDAR",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C30",
+   "nombre": "ECLIPSE 21 SS CUDDY FULL",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C31",
+   "nombre": "ECLIPSE 21 SR",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C32",
+   "nombre": "ECLIPSE 24 SS",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C33",
+   "nombre": "BERMUDA SAFARI 550 CONSOLA CENTRAL",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C34",
+   "nombre": "BERMUDA SAFARI 550 OPEN",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C35",
+   "nombre": "BERMUDA 180 SPORT",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C36",
+   "nombre": "DISCOVERY 190",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C37",
+   "nombre": "BERMUDA 200 SPORT",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C38",
+   "nombre": "BERMUDA TWEENTY",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C39",
+   "nombre": "DISCOVERY 230",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C40",
+   "nombre": "PAMPA 520 (CLASICA)",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C41",
+   "nombre": "PAMPA 520 (MODELO NUEVO)",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C42",
+   "nombre": "PAMPA 470",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "C43",
+   "nombre": "PAMPA 190",
+   "categoria": "Casco"
+  },
+  {
+   "codigo": "M1",
+   "nombre": "MERCURY 5 MH 2 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M2",
+   "nombre": "MERCURY 5 MLH 2 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M3",
+   "nombre": "MERCURY 15 MH SUPER 2 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M4",
+   "nombre": "MERCURY 25 MH SEA PRO 2 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M5",
+   "nombre": "MERCURY 25 MLH SEA PRO 2 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M6",
+   "nombre": "MERCURY 40 MH SUPER 2 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M7",
+   "nombre": "MERCURY 40 MLH SUPER 2 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M8",
+   "nombre": "MERCURY 40 EO SUPER 2 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M9",
+   "nombre": "MERCURY 40 ELO SUPER 2 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M10",
+   "nombre": "MERCURY 40 ELPTO 2 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M11",
+   "nombre": "MERCURY 50 ELPTO 2 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M12",
+   "nombre": "MERCURY 3,5 MH 4S",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M13",
+   "nombre": "MERCURY 5 MH 4S",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M14",
+   "nombre": "MERCURY 9,9 MH 4S",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M15",
+   "nombre": "MERCURY 9,9 MLH 4S",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M16",
+   "nombre": "MERCURY 15 MH 4S",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M17",
+   "nombre": "MERCURY 15 MLH 4S",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M18",
+   "nombre": "MERCURY 20 MH 4S",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M19",
+   "nombre": "MERCURY 20 MLH 4S",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M20",
+   "nombre": "MERCURY 40 ELPT 4S 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M21",
+   "nombre": "MERCURY 50 ELPT 4S 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M22",
+   "nombre": "MERCURY 60 ELPT 4S 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M23",
+   "nombre": "MERCURY 60 ELPT 4S CT 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M24",
+   "nombre": "MERCURY 75 ELPT 4S 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M25",
+   "nombre": "MERCURY 90 ELPT 4S 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M26",
+   "nombre": "MERCURY 115 ELPT 4S 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M27",
+   "nombre": "MERCURY 115 ELPT 4S CT 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M28",
+   "nombre": "MERCURY 115 ELPT 4S PRO XS 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M29",
+   "nombre": "MERCURY 150 L 4S 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M30",
+   "nombre": "MERCURY 150 XL 4S 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M31",
+   "nombre": "MERCURY 150 CXL 4S 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M32",
+   "nombre": "MERCURY 150 L 4S CF - BLANCO 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M33",
+   "nombre": "MERCURY 150 XL 4S CF - BLANCO 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M34",
+   "nombre": "MERCURY 200 L 4S PREMIUM - V6 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M35",
+   "nombre": "MERCURY 200 XL 4S PREMIUM V6 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M36",
+   "nombre": "MERCURY 250 XL 4S BASIC - V8 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M37",
+   "nombre": "MERCURY 250 XL 4S PREMIUM - V8 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M38",
+   "nombre": "MERCURY 300 XL 4S BASIC - V8 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M39",
+   "nombre": "MERCURY 300 XL 4S PREMIUM - V8 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M40",
+   "nombre": "MERCURY 250 XL VERADO - V8",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M41",
+   "nombre": "MERCURY 300 XL VERADO - V8",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M42",
+   "nombre": "MERCURY 350 XL VERADO - V10",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M43",
+   "nombre": "MERCURY 350 XXL VERADO - V10",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M44",
+   "nombre": "MERCURY 400 XL VERADO - V10",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M45",
+   "nombre": "MERCURY 400 XXL VERADO - V10",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M46",
+   "nombre": "MERCURY 600 XL VERADO - V12",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M47",
+   "nombre": "MERCURY 600 XXL VERADO - V12",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M48",
+   "nombre": "HIDEA 15 FHS 2 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M49",
+   "nombre": "HIDEA 25 FHS 2 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M50",
+   "nombre": "HIDEA 30 FHS 2 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M51",
+   "nombre": "HIDEA 30 FES (arranque electrico) 2 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M52",
+   "nombre": "HIDEA 40 FHS / L (arranque manual) - caña 2 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M53",
+   "nombre": "HIDEA 40 FES / L (arranque elect - control) 2 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M54",
+   "nombre": "HIDEA 40 FELT (arranque electr - control - power trim) 2 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M55",
+   "nombre": "HIDEA 60 HP FELT 2 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M56",
+   "nombre": "HIDEA F 2.5 HS 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M57",
+   "nombre": "HIDEA F 5 HS/L 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M58",
+   "nombre": "HIDEA F 6 HS 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M59",
+   "nombre": "HIDEA H 8 HS 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M60",
+   "nombre": "HIDEA F 9.9 HS/L 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M61",
+   "nombre": "HIDEA BF 15 HS 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M62",
+   "nombre": "HIDEA BF 20 HS/L 4 T",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M63",
+   "nombre": "HIDEA EF 30 HES 4 T EFI",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M64",
+   "nombre": "HIDEA EF 30 FES 4 T EFI",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M65",
+   "nombre": "HIDEA EF 30 FEST 4 T EFI",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M66",
+   "nombre": "HIDEA EF 40 FEST 4 T EFI",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M67",
+   "nombre": "HIDEA EF 50 FELT 4 T EFI",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M68",
+   "nombre": "HIDEA EF 60 FELT 4 T EFI",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M69",
+   "nombre": "HIDEA EF 70 FELT 4 T EFI",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M70",
+   "nombre": "HIDEA EF 90 HP FELT 4 T EFI",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M71",
+   "nombre": "HIDEA EF 100 FELT 4 T EFI",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M72",
+   "nombre": "HIDEA EF 115 FELT 4 T EFI",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M73",
+   "nombre": "HIDEA EF 130 FELT 4 T EFI",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M74",
+   "nombre": "SUZUKI DF2.5A",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M75",
+   "nombre": "SUZUKI DF6AS",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M76",
+   "nombre": "SUZUKI DF6AL",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M77",
+   "nombre": "SUZUKI DF9.9AS",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M78",
+   "nombre": "SUZUKI DF9.9AL",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M79",
+   "nombre": "SUZUKI DF15AS",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M80",
+   "nombre": "SUZUKI DF15AL",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M81",
+   "nombre": "SUZUKI DF20AS - ARRANQUE MANUAL A CAÑA",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M82",
+   "nombre": "SUZUKI DF20AL",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M83",
+   "nombre": "SUZUKI DF20AES - ARRANQUE ELLECTRICO A CAÑA",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M84",
+   "nombre": "SUZUKI DF20AEL",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M85",
+   "nombre": "SUZUKI DF20ARS - ARRANQUE ELECTRICO COMANDO A DIST.",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M86",
+   "nombre": "SUZUKI DF20ARL",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M87",
+   "nombre": "SUZUKI DF30AS - ARRANQUE MANUELA A CAÑA",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M88",
+   "nombre": "SUZUKI DF30AL",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M89",
+   "nombre": "SUZUKI DF30ARS - ARRANQUE ELECTRICO COMANDO A DIST.",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M90",
+   "nombre": "SUZUKI DF30ARL - ARRANQUE ELECTRICO COMANDO A DIST.",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M91",
+   "nombre": "SUZUKI DF30ATS - ARRANQUE ELCTRICO COMANDO A DIST C/ POWER TRIM",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M92",
+   "nombre": "SUZUKI DF30ATL",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M93",
+   "nombre": "SUZUKI DF40ATL - ARRANQUE ELCTRICO COMANDO A DIST. C/ POWER TRIM",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M94",
+   "nombre": "SUZUKI DF40ATHS - ARRANQUE ELECTRICO A CAÑA CON POWER",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M95",
+   "nombre": "SUZUKI DF40ATHL",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M96",
+   "nombre": "SUZUKI DE60ATL",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M97",
+   "nombre": "SUZUKI DF60ATHL - ARRANQUE ELECTRICO A CAÑA C/ POWER TRIM",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M98",
+   "nombre": "SUZUKI DF70ATL",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M99",
+   "nombre": "SUZUKI DF80ATL",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M100",
+   "nombre": "SUZUKI DF90ATL",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M101",
+   "nombre": "SUZUKI DF100BTL",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M102",
+   "nombre": "SUZUKI DF115BTL",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M103",
+   "nombre": "SUZUKI DF140BTL",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M104",
+   "nombre": "SUZUKI DF140BTX",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M105",
+   "nombre": "SUZUKI DF150ATL - 4 CILINDROS",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M106",
+   "nombre": "SUZUKI DF150ATX - 4 CILINDROS",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M107",
+   "nombre": "SUZUKI DF200ATL - 4 CILINDROS",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M108",
+   "nombre": "SUZUKI DF200ATX - 4 CILINDROS",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M109",
+   "nombre": "SUZUKI DF200TL - V6 - MECANICO",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M110",
+   "nombre": "SUZUKI DF200TX - V6 - MECANICO",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M111",
+   "nombre": "SUZUKI DF225TX - V6 - MECANICO",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M112",
+   "nombre": "SUZUKI DF250TX - V6 - MECANICO",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M113",
+   "nombre": "SUZUKI DF150APL - 4 CILINDROS - REMOTO ELECTRONICO",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M114",
+   "nombre": "SUZUKI DF150APX - 4 CILINDROS - REMOTO ELECTRONICO",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M115",
+   "nombre": "SUZUKI DF200APL - 4 CILINDROS - REMOTO ELECTRONICO",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M116",
+   "nombre": "SUZUKI DF200APX - 4 CILINDROS - REMOTO ELECTRINICO",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M117",
+   "nombre": "SUZUKI DF250APX - V6 - REMOTO ELECTRONICO",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M118",
+   "nombre": "SUZUKI DF250AUTNL - V6 - REMOTO ELECTRONICO",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M119",
+   "nombre": "SUZUKI DF250AUTNX - V6 - REMOTO ELECTRONICO",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M120",
+   "nombre": "SUZUKI DF300APL - V6 - REMOTO ELECTRONICO",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M121",
+   "nombre": "SUZUKI DF300APX - V6 - REMOTO ELECTRONICO",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M122",
+   "nombre": "SUZUKI DF325ATX - V6 - REMOTO ELECTRONICO",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M123",
+   "nombre": "SUZUKI DF350ATX - V6 - REMOTO ELECTRONICO",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "M124",
+   "nombre": "SUZUKI DT30S",
+   "categoria": "Motor"
+  },
+  {
+   "codigo": "E1",
+   "nombre": "PAMPA 520 CLASICA — HIDEA 40 FES / L (arranque elect - control)",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E2",
+   "nombre": "PAMPA 520 CLASICA — HIDEA 40 FELT (arranque electr - control - power trim)",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E3",
+   "nombre": "PAMPA 520 CLASICA — HIDEA 60 HP FELT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E4",
+   "nombre": "PAMPA 520 CLASICA — HIDEA EF 50 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E5",
+   "nombre": "PAMPA 520 CLASICA — HIDEA EF 60 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E6",
+   "nombre": "PAMPA 520 CLASICA — HIDEA EF 70 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E7",
+   "nombre": "PAMPA 520 CLASICA — MERCURY 40 ELO SUPER",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E8",
+   "nombre": "PAMPA 520 CLASICA — MERCURY 40 ELPTO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E9",
+   "nombre": "PAMPA 520 CLASICA — MERCURY 50 ELPTO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E10",
+   "nombre": "PAMPA 520 CLASICA — MERCURY 50 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E11",
+   "nombre": "PAMPA 520 CLASICA — MERCURY 60 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E12",
+   "nombre": "PAMPA 520 CLASICA — MERCURY 60 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E13",
+   "nombre": "PAMPA 520 CLASICA — SUZUKI DF40ATL - ARRANQUE ELCTRICO COMANDO A DIST. C/ POWER TRIM",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E14",
+   "nombre": "PAMPA 520 CLASICA — SUZUKI DE60ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E15",
+   "nombre": "PAMPA 520 CLASICA — SUZUKI DF70ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E16",
+   "nombre": "PAMPA 520 NUEVA — HIDEA 40 FES / L (arranque elect - control)",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E17",
+   "nombre": "PAMPA 520 NUEVA — HIDEA 40 FELT (arranque electr - control - power trim)",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E18",
+   "nombre": "PAMPA 520 NUEVA — HIDEA 60 HP FELT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E19",
+   "nombre": "PAMPA 520 NUEVA — HIDEA EF 50 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E20",
+   "nombre": "PAMPA 520 NUEVA — HIDEA EF 60 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E21",
+   "nombre": "PAMPA 520 NUEVA — HIDEA EF 70 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E22",
+   "nombre": "PAMPA 520 NUEVA — MERCURY 40 ELO SUPER",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E23",
+   "nombre": "PAMPA 520 NUEVA — MERCURY 40 ELPTO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E24",
+   "nombre": "PAMPA 520 NUEVA — MERCURY 50 ELPTO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E25",
+   "nombre": "PAMPA 520 NUEVA — MERCURY 50 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E26",
+   "nombre": "PAMPA 520 NUEVA — MERCURY 60 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E27",
+   "nombre": "PAMPA 520 NUEVA — MERCURY 60 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E28",
+   "nombre": "PAMPA 520 NUEVA — SUZUKI DF40ATL - ARRANQUE ELCTRICO COMANDO A DIST. C/ POWER TRIM",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E29",
+   "nombre": "PAMPA 520 NUEVA — SUZUKI DE60ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E30",
+   "nombre": "PAMPA 520 NUEVA — SUZUKI DF70ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E31",
+   "nombre": "PAMPA 470 — HIDEA 40 FES / L (arranque elect - control)",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E32",
+   "nombre": "PAMPA 470 — HIDEA 40 FELT (arranque electr - control - power trim)",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E33",
+   "nombre": "PAMPA 470 — HIDEA 60 HP FELT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E34",
+   "nombre": "PAMPA 470 — HIDEA EF 50 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E35",
+   "nombre": "PAMPA 470 — HIDEA EF 60 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E36",
+   "nombre": "PAMPA 470 — HIDEA EF 70 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E37",
+   "nombre": "PAMPA 470 — MERCURY 40 ELO SUPER",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E38",
+   "nombre": "PAMPA 470 — MERCURY 40 ELPTO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E39",
+   "nombre": "PAMPA 470 — MERCURY 50 ELPTO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E40",
+   "nombre": "PAMPA 470 — MERCURY 50 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E41",
+   "nombre": "PAMPA 470 — MERCURY 60 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E42",
+   "nombre": "PAMPA 470 — MERCURY 60 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E43",
+   "nombre": "PAMPA 470 — SUZUKI DF40ATL - ARRANQUE ELCTRICO COMANDO A DIST. C/ POWER TRIM",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E44",
+   "nombre": "PAMPA 470 — SUZUKI DE60ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E45",
+   "nombre": "PAMPA 470 — SUZUKI DF70ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E46",
+   "nombre": "PAMPA 190 — HIDEA EF 100 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E47",
+   "nombre": "PAMPA 190 — HIDEA EF 115 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E48",
+   "nombre": "PAMPA 190 — HIDEA EF 130 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E49",
+   "nombre": "PAMPA 190 — MERCURY 90 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E50",
+   "nombre": "PAMPA 190 — MERCURY 115 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E51",
+   "nombre": "PAMPA 190 — MERCURY 115 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E52",
+   "nombre": "PAMPA 190 — SUZUKI DF90ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E53",
+   "nombre": "PAMPA 190 — SUZUKI DF100BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E54",
+   "nombre": "PAMPA 190 — SUZUKI DF115BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E55",
+   "nombre": "GEUNA 540 BASE — HIDEA 60 HP FELT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E56",
+   "nombre": "GEUNA 540 BASE — HIDEA EF 50 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E57",
+   "nombre": "GEUNA 540 BASE — HIDEA EF 60 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E58",
+   "nombre": "GEUNA 540 BASE — HIDEA EF 70 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E59",
+   "nombre": "GEUNA 540 BASE — HIDEA EF 90 HP FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E60",
+   "nombre": "GEUNA 540 BASE — HIDEA EF 100 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E61",
+   "nombre": "GEUNA 540 BASE — MERCURY 60 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E62",
+   "nombre": "GEUNA 540 BASE — MERCURY 60 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E63",
+   "nombre": "GEUNA 540 BASE — MERCURY 90 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E64",
+   "nombre": "GEUNA 540 BASE — SUZUKI DE60ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E65",
+   "nombre": "GEUNA 540 BASE — SUZUKI DF70ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E66",
+   "nombre": "GEUNA 540 BASE — SUZUKI DF90ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E67",
+   "nombre": "GEUNA 540 FULL — HIDEA 60 HP FELT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E68",
+   "nombre": "GEUNA 540 FULL — HIDEA EF 50 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E69",
+   "nombre": "GEUNA 540 FULL — HIDEA EF 60 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E70",
+   "nombre": "GEUNA 540 FULL — HIDEA EF 70 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E71",
+   "nombre": "GEUNA 540 FULL — HIDEA EF 90 HP FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E72",
+   "nombre": "GEUNA 540 FULL — HIDEA EF 100 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E73",
+   "nombre": "GEUNA 540 FULL — MERCURY 60 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E74",
+   "nombre": "GEUNA 540 FULL — MERCURY 60 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E75",
+   "nombre": "GEUNA 540 FULL — MERCURY 90 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E76",
+   "nombre": "GEUNA 540 FULL — SUZUKI DE60ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E77",
+   "nombre": "GEUNA 540 FULL — SUZUKI DF70ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E78",
+   "nombre": "GEUNA 540 FULL — SUZUKI DF90ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E79",
+   "nombre": "GEUNA 165 ESTANDAR — HIDEA EF 70 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E80",
+   "nombre": "GEUNA 165 ESTANDAR — HIDEA EF 90 HP FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E81",
+   "nombre": "GEUNA 165 ESTANDAR — HIDEA EF 100 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E82",
+   "nombre": "GEUNA 165 ESTANDAR — HIDEA EF 115 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E83",
+   "nombre": "GEUNA 165 ESTANDAR — MERCURY 60 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E84",
+   "nombre": "GEUNA 165 ESTANDAR — MERCURY 90 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E85",
+   "nombre": "GEUNA 165 ESTANDAR — MERCURY 115 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E86",
+   "nombre": "GEUNA 165 ESTANDAR — SUZUKI DF90ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E87",
+   "nombre": "GEUNA 165 ESTANDAR — SUZUKI DF100BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E88",
+   "nombre": "GEUNA 165 ESTANDAR — SUZUKI DF115BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E89",
+   "nombre": "GEUNA 165 FULL — HIDEA EF 70 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E90",
+   "nombre": "GEUNA 165 FULL — HIDEA EF 90 HP FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E91",
+   "nombre": "GEUNA 165 FULL — HIDEA EF 100 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E92",
+   "nombre": "GEUNA 165 FULL — HIDEA EF 115 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E93",
+   "nombre": "GEUNA 165 FULL — MERCURY 60 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E94",
+   "nombre": "GEUNA 165 FULL — MERCURY 90 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E95",
+   "nombre": "GEUNA 165 FULL — MERCURY 115 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E96",
+   "nombre": "GEUNA 165 FULL — SUZUKI DF90ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E97",
+   "nombre": "GEUNA 165 FULL — SUZUKI DF100BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E98",
+   "nombre": "GEUNA 165 FULL — SUZUKI DF115BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E99",
+   "nombre": "GEUNA 170 (CON TORRE) — HIDEA EF 100 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E100",
+   "nombre": "GEUNA 170 (CON TORRE) — HIDEA EF 115 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E101",
+   "nombre": "GEUNA 170 (CON TORRE) — HIDEA EF 130 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E102",
+   "nombre": "GEUNA 170 (CON TORRE) — MERCURY 90 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E103",
+   "nombre": "GEUNA 170 (CON TORRE) — MERCURY 115 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E104",
+   "nombre": "GEUNA 170 (CON TORRE) — SUZUKI DF90ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E105",
+   "nombre": "GEUNA 170 (CON TORRE) — SUZUKI DF100BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E106",
+   "nombre": "GEUNA 170 (CON TORRE) — SUZUKI DF115BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E107",
+   "nombre": "GEUNA 185 FULL — HIDEA EF 100 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E108",
+   "nombre": "GEUNA 185 FULL — HIDEA EF 115 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E109",
+   "nombre": "GEUNA 185 FULL — HIDEA EF 130 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E110",
+   "nombre": "GEUNA 185 FULL — MERCURY 90 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E111",
+   "nombre": "GEUNA 185 FULL — MERCURY 115 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E112",
+   "nombre": "GEUNA 185 FULL — MERCURY 115 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E113",
+   "nombre": "GEUNA 185 FULL — MERCURY 150 L 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E114",
+   "nombre": "GEUNA 185 FULL — SUZUKI DF100BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E115",
+   "nombre": "GEUNA 185 FULL — SUZUKI DF115BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E116",
+   "nombre": "GEUNA 185 FULL — SUZUKI DF140BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E117",
+   "nombre": "GEUNA 185 FULL — SUZUKI DF150ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E118",
+   "nombre": "GEUNA 212 SUPREME (SIN TORRE) — MERCURY 150 L 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E119",
+   "nombre": "GEUNA 212 SUPREME (SIN TORRE) — MERCURY 200 L 4S PREMIUM - V6",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E120",
+   "nombre": "GEUNA 212 SUPREME (SIN TORRE) — MERCURY 250 XL 4S BASIC - V8",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E121",
+   "nombre": "GEUNA 212 SUPREME (SIN TORRE) — MERCURY 250 XL 4S PREMIUM - V8",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E122",
+   "nombre": "GEUNA 212 SUPREME (SIN TORRE) — SUZUKI DF150ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E123",
+   "nombre": "GEUNA 212 SUPREME (SIN TORRE) — SUZUKI DF200ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E124",
+   "nombre": "GEUNA 212 SUPREME (SIN TORRE) — SUZUKI DF200TL - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E125",
+   "nombre": "GEUNA 212 SUPREME (SIN TORRE) — SUZUKI DF225TX - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E126",
+   "nombre": "GEUNA 212 SUPREME (SIN TORRE) — SUZUKI DF250TX - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E127",
+   "nombre": "ECLIPSE 16 — HIDEA EF 70 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E128",
+   "nombre": "ECLIPSE 16 — HIDEA EF 90 HP FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E129",
+   "nombre": "ECLIPSE 16 — HIDEA EF 100 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E130",
+   "nombre": "ECLIPSE 16 — MERCURY 60 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E131",
+   "nombre": "ECLIPSE 16 — MERCURY 90 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E132",
+   "nombre": "ECLIPSE 16 — SUZUKI DF70ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E133",
+   "nombre": "ECLIPSE 16 — SUZUKI DF90ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E134",
+   "nombre": "ECLIPSE 16 — SUZUKI DF100BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E135",
+   "nombre": "ECLIPSE 17 — HIDEA EF 100 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E136",
+   "nombre": "ECLIPSE 17 — HIDEA EF 115 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E137",
+   "nombre": "ECLIPSE 17 — MERCURY 90 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E138",
+   "nombre": "ECLIPSE 17 — MERCURY 115 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E139",
+   "nombre": "ECLIPSE 17 — SUZUKI DF90ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E140",
+   "nombre": "ECLIPSE 17 — SUZUKI DF100BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E141",
+   "nombre": "ECLIPSE 17 — SUZUKI DF115BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E142",
+   "nombre": "ECLIPSE 19 — HIDEA EF 115 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E143",
+   "nombre": "ECLIPSE 19 — HIDEA EF 130 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E144",
+   "nombre": "ECLIPSE 19 — MERCURY 115 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E145",
+   "nombre": "ECLIPSE 19 — MERCURY 115 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E146",
+   "nombre": "ECLIPSE 19 — MERCURY 150 L 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E147",
+   "nombre": "ECLIPSE 19 — SUZUKI DF115BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E148",
+   "nombre": "ECLIPSE 19 — SUZUKI DF140BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E149",
+   "nombre": "ECLIPSE 19 — SUZUKI DF150ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E150",
+   "nombre": "ECLIPSE 17 SS ESTANDAR — HIDEA EF 130 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E151",
+   "nombre": "ECLIPSE 17 SS ESTANDAR — MERCURY 115 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E152",
+   "nombre": "ECLIPSE 17 SS ESTANDAR — MERCURY 115 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E153",
+   "nombre": "ECLIPSE 17 SS ESTANDAR — MERCURY 150 L 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E154",
+   "nombre": "ECLIPSE 17 SS ESTANDAR — SUZUKI DF115BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E155",
+   "nombre": "ECLIPSE 17 SS ESTANDAR — SUZUKI DF140BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E156",
+   "nombre": "ECLIPSE 17 SS ESTANDAR — SUZUKI DF150ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E157",
+   "nombre": "ECLIPSE 17 SS FULL — HIDEA EF 130 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E158",
+   "nombre": "ECLIPSE 17 SS FULL — MERCURY 115 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E159",
+   "nombre": "ECLIPSE 17 SS FULL — MERCURY 115 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E160",
+   "nombre": "ECLIPSE 17 SS FULL — MERCURY 150 L 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E161",
+   "nombre": "ECLIPSE 17 SS FULL — SUZUKI DF115BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E162",
+   "nombre": "ECLIPSE 17 SS FULL — SUZUKI DF140BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E163",
+   "nombre": "ECLIPSE 17 SS FULL — SUZUKI DF150ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E164",
+   "nombre": "ECLIPSE 19 SS CON Y SIN BAÑO - ESTANDAR — HIDEA EF 130 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E165",
+   "nombre": "ECLIPSE 19 SS CON Y SIN BAÑO - ESTANDAR — MERCURY 115 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E166",
+   "nombre": "ECLIPSE 19 SS CON Y SIN BAÑO - ESTANDAR — MERCURY 115 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E167",
+   "nombre": "ECLIPSE 19 SS CON Y SIN BAÑO - ESTANDAR — MERCURY 150 L 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E168",
+   "nombre": "ECLIPSE 19 SS CON Y SIN BAÑO - ESTANDAR — SUZUKI DF115BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E169",
+   "nombre": "ECLIPSE 19 SS CON Y SIN BAÑO - ESTANDAR — SUZUKI DF140BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E170",
+   "nombre": "ECLIPSE 19 SS CON Y SIN BAÑO - ESTANDAR — SUZUKI DF150ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E171",
+   "nombre": "ECLIPSE 19 SS CON Y SIN BAÑO - FULL — HIDEA EF 130 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E172",
+   "nombre": "ECLIPSE 19 SS CON Y SIN BAÑO - FULL — MERCURY 115 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E173",
+   "nombre": "ECLIPSE 19 SS CON Y SIN BAÑO - FULL — MERCURY 115 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E174",
+   "nombre": "ECLIPSE 19 SS CON Y SIN BAÑO - FULL — MERCURY 150 L 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E175",
+   "nombre": "ECLIPSE 19 SS CON Y SIN BAÑO - FULL — SUZUKI DF115BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E176",
+   "nombre": "ECLIPSE 19 SS CON Y SIN BAÑO - FULL — SUZUKI DF140BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E177",
+   "nombre": "ECLIPSE 19 SS CON Y SIN BAÑO - FULL — SUZUKI DF150ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E178",
+   "nombre": "ECLIPSE 19 SS CUDDY ESTANDAR — HIDEA EF 130 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E179",
+   "nombre": "ECLIPSE 19 SS CUDDY ESTANDAR — MERCURY 115 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E180",
+   "nombre": "ECLIPSE 19 SS CUDDY ESTANDAR — MERCURY 115 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E181",
+   "nombre": "ECLIPSE 19 SS CUDDY ESTANDAR — MERCURY 150 L 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E182",
+   "nombre": "ECLIPSE 19 SS CUDDY ESTANDAR — SUZUKI DF115BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E183",
+   "nombre": "ECLIPSE 19 SS CUDDY ESTANDAR — SUZUKI DF140BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E184",
+   "nombre": "ECLIPSE 19 SS CUDDY ESTANDAR — SUZUKI DF150ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E185",
+   "nombre": "ECLIPSE 19 SS CUDDY FULL — HIDEA EF 130 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E186",
+   "nombre": "ECLIPSE 19 SS CUDDY FULL — MERCURY 115 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E187",
+   "nombre": "ECLIPSE 19 SS CUDDY FULL — MERCURY 115 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E188",
+   "nombre": "ECLIPSE 19 SS CUDDY FULL — MERCURY 150 L 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E189",
+   "nombre": "ECLIPSE 19 SS CUDDY FULL — SUZUKI DF115BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E190",
+   "nombre": "ECLIPSE 19 SS CUDDY FULL — SUZUKI DF140BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E191",
+   "nombre": "ECLIPSE 19 SS CUDDY FULL — SUZUKI DF150ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E192",
+   "nombre": "ECLIPSE 21 SS ESTANDAR — MERCURY 150 L 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E193",
+   "nombre": "ECLIPSE 21 SS ESTANDAR — MERCURY 200 L 4S PREMIUM - V6",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E194",
+   "nombre": "ECLIPSE 21 SS ESTANDAR — MERCURY 250 XL 4S BASIC - V8",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E195",
+   "nombre": "ECLIPSE 21 SS ESTANDAR — MERCURY 250 XL 4S PREMIUM - V8",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E196",
+   "nombre": "ECLIPSE 21 SS ESTANDAR — SUZUKI DF150ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E197",
+   "nombre": "ECLIPSE 21 SS ESTANDAR — SUZUKI DF200ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E198",
+   "nombre": "ECLIPSE 21 SS ESTANDAR — SUZUKI DF200TL - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E199",
+   "nombre": "ECLIPSE 21 SS ESTANDAR — SUZUKI DF225TX - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E200",
+   "nombre": "ECLIPSE 21 SS ESTANDAR — SUZUKI DF250TX - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E201",
+   "nombre": "ECLIPSE 21 SS FULL — MERCURY 150 L 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E202",
+   "nombre": "ECLIPSE 21 SS FULL — MERCURY 200 L 4S PREMIUM - V6",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E203",
+   "nombre": "ECLIPSE 21 SS FULL — MERCURY 250 XL 4S BASIC - V8",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E204",
+   "nombre": "ECLIPSE 21 SS FULL — MERCURY 250 XL 4S PREMIUM - V8",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E205",
+   "nombre": "ECLIPSE 21 SS FULL — SUZUKI DF150ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E206",
+   "nombre": "ECLIPSE 21 SS FULL — SUZUKI DF200ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E207",
+   "nombre": "ECLIPSE 21 SS FULL — SUZUKI DF200TL - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E208",
+   "nombre": "ECLIPSE 21 SS FULL — SUZUKI DF225TX - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E209",
+   "nombre": "ECLIPSE 21 SS FULL — SUZUKI DF250TX - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E210",
+   "nombre": "ECLIPSE 21 SS CUDDY ESTANDAR — MERCURY 150 L 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E211",
+   "nombre": "ECLIPSE 21 SS CUDDY ESTANDAR — MERCURY 200 L 4S PREMIUM - V6",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E212",
+   "nombre": "ECLIPSE 21 SS CUDDY ESTANDAR — MERCURY 250 XL 4S BASIC - V8",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E213",
+   "nombre": "ECLIPSE 21 SS CUDDY ESTANDAR — MERCURY 250 XL 4S PREMIUM - V8",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E214",
+   "nombre": "ECLIPSE 21 SS CUDDY ESTANDAR — SUZUKI DF150ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E215",
+   "nombre": "ECLIPSE 21 SS CUDDY ESTANDAR — SUZUKI DF200ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E216",
+   "nombre": "ECLIPSE 21 SS CUDDY ESTANDAR — SUZUKI DF200TL - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E217",
+   "nombre": "ECLIPSE 21 SS CUDDY ESTANDAR — SUZUKI DF225TX - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E218",
+   "nombre": "ECLIPSE 21 SS CUDDY ESTANDAR — SUZUKI DF250TX - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E219",
+   "nombre": "ECLIPSE 21 SS CUDDY FULL — MERCURY 150 L 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E220",
+   "nombre": "ECLIPSE 21 SS CUDDY FULL — MERCURY 200 L 4S PREMIUM - V6",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E221",
+   "nombre": "ECLIPSE 21 SS CUDDY FULL — MERCURY 250 XL 4S BASIC - V8",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E222",
+   "nombre": "ECLIPSE 21 SS CUDDY FULL — MERCURY 250 XL 4S PREMIUM - V8",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E223",
+   "nombre": "ECLIPSE 21 SS CUDDY FULL — SUZUKI DF150ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E224",
+   "nombre": "ECLIPSE 21 SS CUDDY FULL — SUZUKI DF200ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E225",
+   "nombre": "ECLIPSE 21 SS CUDDY FULL — SUZUKI DF200TL - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E226",
+   "nombre": "ECLIPSE 21 SS CUDDY FULL — SUZUKI DF225TX - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E227",
+   "nombre": "ECLIPSE 21 SS CUDDY FULL — SUZUKI DF250TX - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E228",
+   "nombre": "ECLIPSE 24 SS — MERCURY 300 XL 4S BASIC - V8",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E229",
+   "nombre": "ECLIPSE 24 SS — MERCURY 300 XL 4S PREMIUM - V8",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E230",
+   "nombre": "ECLIPSE 24 SS — MERCURY 300 XL VERADO - V 8",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E231",
+   "nombre": "ECLIPSE 24 SS — MERCURY 400 XL VERADO - V 10",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E232",
+   "nombre": "ECLIPSE 24 SS — SUZUKI DF300APX - V6 - REMOTO ELECTRONICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E233",
+   "nombre": "ECLIPSE 24 SS — SUZUKI DF325ATX - V6 - REMOTO ELECTRONICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E234",
+   "nombre": "ECLIPSE 24 SS — SUZUKI DF350ATX - V6 - REMOTO ELECTRONICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E235",
+   "nombre": "SAFARI 550 CONSOLA CENTRAL — HIDEA EF 60 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E236",
+   "nombre": "SAFARI 550 CONSOLA CENTRAL — HIDEA EF 70 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E237",
+   "nombre": "SAFARI 550 CONSOLA CENTRAL — HIDEA EF 90 HP FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E238",
+   "nombre": "SAFARI 550 CONSOLA CENTRAL — HIDEA EF 100 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E239",
+   "nombre": "SAFARI 550 CONSOLA CENTRAL — MERCURY 50 ELPTO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E240",
+   "nombre": "SAFARI 550 CONSOLA CENTRAL — MERCURY 50 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E241",
+   "nombre": "SAFARI 550 CONSOLA CENTRAL — MERCURY 60 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E242",
+   "nombre": "SAFARI 550 CONSOLA CENTRAL — MERCURY 60 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E243",
+   "nombre": "SAFARI 550 CONSOLA CENTRAL — MERCURY 90 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E244",
+   "nombre": "SAFARI 550 CONSOLA CENTRAL — SUZUKI DE60ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E245",
+   "nombre": "SAFARI 550 CONSOLA CENTRAL — SUZUKI DF70ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E246",
+   "nombre": "SAFARI 550 CONSOLA CENTRAL — SUZUKI DF90ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E247",
+   "nombre": "SAFARI 550 OPEN — HIDEA EF 60 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E248",
+   "nombre": "SAFARI 550 OPEN — HIDEA EF 70 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E249",
+   "nombre": "SAFARI 550 OPEN — HIDEA EF 90 HP FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E250",
+   "nombre": "SAFARI 550 OPEN — HIDEA EF 100 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E251",
+   "nombre": "SAFARI 550 OPEN — MERCURY 60 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E252",
+   "nombre": "SAFARI 550 OPEN — MERCURY 60 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E253",
+   "nombre": "SAFARI 550 OPEN — MERCURY 90 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E254",
+   "nombre": "SAFARI 550 OPEN — SUZUKI DE60ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E255",
+   "nombre": "SAFARI 550 OPEN — SUZUKI DF70ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E256",
+   "nombre": "SAFARI 550 OPEN — SUZUKI DF90ATL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E257",
+   "nombre": "BERMUDA 180 — HIDEA EF 115 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E258",
+   "nombre": "BERMUDA 180 — HIDEA EF 130 FELT 4 T",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E259",
+   "nombre": "BERMUDA 180 — MERCURY 90 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E260",
+   "nombre": "BERMUDA 180 — MERCURY 115 ELPT 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E261",
+   "nombre": "BERMUDA 180 — MERCURY 115 ELPT 4S CT",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E262",
+   "nombre": "BERMUDA 180 — MERCURY 150 L 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E263",
+   "nombre": "BERMUDA 180 — SUZUKI DF115BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E264",
+   "nombre": "BERMUDA 180 — SUZUKI DF140BTL",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E265",
+   "nombre": "BERMUDA 180 — SUZUKI DF150ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E266",
+   "nombre": "BERMUDA 200 — MERCURY 150 XL 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E267",
+   "nombre": "BERMUDA 200 — MERCURY 200 XL 4S PREMIUM V6",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E268",
+   "nombre": "BERMUDA 200 — MERCURY 250 XL 4S BASIC - V8",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E269",
+   "nombre": "BERMUDA 200 — MERCURY 250 XL 4S PREMIUM - V8",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E270",
+   "nombre": "BERMUDA 200 — SUZUKI DF150ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E271",
+   "nombre": "BERMUDA 200 — SUZUKI DF200ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E272",
+   "nombre": "BERMUDA 200 — SUZUKI DF200TL - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E273",
+   "nombre": "BERMUDA 200 — SUZUKI DF225TX - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E274",
+   "nombre": "BERMUDA 200 — SUZUKI DF250TX - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E275",
+   "nombre": "BERMUDA TWEENTY — MERCURY 150 XL 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E276",
+   "nombre": "BERMUDA TWEENTY — MERCURY 200 XL 4S PREMIUM V6",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E277",
+   "nombre": "BERMUDA TWEENTY — MERCURY 250 XL 4S BASIC - V8",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E278",
+   "nombre": "BERMUDA TWEENTY — MERCURY 250 XL 4S PREMIUM - V8",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E279",
+   "nombre": "BERMUDA TWEENTY — SUZUKI DF150ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E280",
+   "nombre": "BERMUDA TWEENTY — SUZUKI DF200ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E281",
+   "nombre": "BERMUDA TWEENTY — SUZUKI DF200TL - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E282",
+   "nombre": "BERMUDA TWEENTY — SUZUKI DF225TX - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E283",
+   "nombre": "BERMUDA TWEENTY — SUZUKI DF250TX - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E284",
+   "nombre": "DISCOVERY 190 — MERCURY 150 XL 4S",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E285",
+   "nombre": "DISCOVERY 190 — MERCURY 200 XL 4S PREMIUM V6",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E286",
+   "nombre": "DISCOVERY 190 — SUZUKI DF150ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E287",
+   "nombre": "DISCOVERY 190 — SUZUKI DF200ATL - 4 CILINDROS",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E288",
+   "nombre": "DISCOVERY 190 — SUZUKI DF200TL - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E289",
+   "nombre": "DISCOVERY 230 — MERCURY 200 XL 4S PREMIUM V6",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E290",
+   "nombre": "DISCOVERY 230 — MERCURY 250 XL 4S BASIC - V8",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E291",
+   "nombre": "DISCOVERY 230 — MERCURY 250 XL 4S PREMIUM - V8",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E292",
+   "nombre": "DISCOVERY 230 — SUZUKI DF225TX - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "E293",
+   "nombre": "DISCOVERY 230 — SUZUKI DF250TX - V6 - MECANICO",
+   "categoria": "Equipo armado"
+  },
+  {
+   "codigo": "A1",
+   "nombre": "Automóvil",
+   "categoria": "Automóviles"
+  }
+ ],
+ "origenes_planilla": [
+  "Presencial Posadas",
+  "Presencial Resistencia/Chaco",
+  "Página web / QR",
+  "Instagram",
+  "Mercado Libre",
+  "Nación Conecta / Banco Nación",
+  "Otro"
+ ],
+ "etapas_planilla": [
+  "Nueva consulta",
+  "Presupuesto enviado",
+  "Oferta enviada",
+  "Llamada/contacto",
+  "Visita",
+  "Otro movimiento",
+  "VENTA"
+ ],
+ "categorias": [
+  "Casco",
+  "Motor",
+  "Equipo armado",
+  "Usadas",
+  "Otro",
+  "Automóviles"
+ ]
+}

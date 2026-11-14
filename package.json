@@ -1,0 +1,22 @@
+{
+  "name": "nautica-leads",
+  "version": "0.1.0",
+  "description": "Bandeja compartida de WhatsApp y sistema de leads para Náutica Aire Libre — ApexTech",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/server.js",
+    "simular": "node scripts/simulate.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
+    "demo": "node --disable-warning=ExperimentalWarning scripts/demo-data.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "web-push": "^3.6.7"
+  }
+}
