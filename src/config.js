@@ -42,13 +42,17 @@ const config = {
 };
 
 config.demo = !config.wa.token || !config.wa.phoneNumberId;
+// Modo demostración pública: carga datos de ejemplo, acceso con un clic y simulador de cliente.
+// Solo se activa si WhatsApp NO está conectado, para que nunca se mezcle con datos reales.
+config.demoMode = config.demo && env('DEMO_MODE') === '1';
+config.demoClave = 'demo2026';
 
 if (!config.sessionSecret) {
-  if (config.production) {
+  if (config.production && !config.demoMode) {
     console.error('Falta SESSION_SECRET en el entorno. Abortando.');
     process.exit(1);
   }
-  config.sessionSecret = 'dev-only-secret-cambiar';
+  config.sessionSecret = require('node:crypto').randomBytes(32).toString('hex');
 }
 
 if (!fs.existsSync(config.dataDir)) fs.mkdirSync(config.dataDir, { recursive: true });

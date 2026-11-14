@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Simulador de cliente · Náutica Aire Libre</title>
+  <meta name="theme-color" content="#0f2a43">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/cliente.css">
+  <script src="/cliente.js" defer></script>
+</head>
+<body>
+  <div class="phone">
+    <header class="wa-head">
+      <span class="avatar" aria-hidden="true"></span>
+      <div><strong>Náutica Aire Libre</strong><small id="sub">Cuenta de empresa</small></div>
+      <button id="reiniciar" class="link" title="Probar como otro cliente">Otro cliente</button>
+    </header>
+
+    <section id="inicio" class="inicio">
+      <div class="aviso">🧪 <b>Simulador de cliente.</b> Hacé de cuenta que sos un comprador que escribe al WhatsApp de la empresa. Abrí el panel en otra pestaña o en otro dispositivo para ver cómo llega la consulta.</div>
+      <label>Tu nombre<input id="nombre" maxlength="60" placeholder="Ej: Martín Gómez"></label>
+      <label>¿De dónde sos?
+        <select id="zona">
+          <option value="351">Córdoba (zona libre: le llega a todos)</option>
+          <option value="376">Posadas (zona de Jorge)</option>
+          <option value="362">Resistencia (zona de Juanchi)</option>
+          <option value="11">Buenos Aires (zona libre)</option>
+        </select>
+      </label>
+      <p class="sub-t">¿Desde dónde nos escribís?</p>
+      <select id="origen"></select>
+      <p class="sub-t">Tocá la embarcación que te interesa (como si tocaras el link de la publicación):</p>
+      <div id="productos" class="chips"></div>
+      <button id="libre" class="btn-sec">Escribir sin link</button>
+    </section>
+
+    <main id="chat" class="chat" hidden></main>
+    <form id="form" class="wa-input" hidden>
+      <input id="texto" autocomplete="off" placeholder="Mensaje" maxlength="1000">
+      <button aria-label="Enviar">➤</button>
+    </form>
+  </div>
+  <p class="pie">Demostración desarrollada por <b>ApexTech</b> · <a href="/" target="_blank" rel="noopener">Abrir el panel de vendedores</a></p>
+</body>
+</html>

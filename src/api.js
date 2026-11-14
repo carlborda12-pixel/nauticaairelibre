@@ -52,12 +52,22 @@ r.post('/login', h((req, res) => {
 
 r.post('/logout', h((req, res) => { auth.clearSessionCookie(res); }));
 
+// Datos para el acceso rápido de la demostración (solo modo demo)
+r.get('/demo-info', h(() => {
+  if (!config.demoMode) return { demo: false };
+  return {
+    demo: true, clave: config.demoClave,
+    usuarios: db.prepare('SELECT nombre, usuario, rol FROM users WHERE activo = 1 ORDER BY rol DESC, id').all(),
+  };
+}));
+
 r.use(auth.requireAuth);
 
 r.get('/me', h((req) => ({
   user: auth.publicUser(req.user),
   demo: config.demo,
   simulador: config.demo || process.env.ALLOW_SIMULATOR === '1',
+  demoMode: config.demoMode,
   waNumber: config.wa.displayNumber || null,
   vapidKey: rt.vapidPublicKey(),
   origenes: catalog.ORIGENES,
@@ -307,6 +317,16 @@ r.put('/admin/config', auth.requireAdmin, h((req) => {
     });
   }
   rt.emitir('config', {});
+}));
+
+// Volver la demostración a su estado inicial
+r.post('/admin/demo/reset', auth.requireAdmin, h(() => {
+  if (!config.demoMode) throw new ErrorNegocio('Solo disponible en la demostración.', 403);
+  const demo = require('./demo');
+  demo.vaciar();
+  const n = demo.cargarDemo();
+  rt.emitir('lead', { id: 0 });
+  return { leads: n };
 }));
 
 // Simulador de mensajes entrantes (solo en modo demo o si ALLOW_SIMULATOR=1)

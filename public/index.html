@@ -20,6 +20,7 @@
       <label>Clave<input name="clave" type="password" autocomplete="current-password" required></label>
       <p class="form-error" id="login-error" role="alert"></p>
       <button class="btn btn-primary btn-block" type="submit">Ingresar</button>
+      <div id="demo-access" class="demo-access" hidden></div>
     </form>
   </section>
 
@@ -28,6 +29,7 @@
     <header class="topbar">
       <div class="brand"><span class="brand-mark" aria-hidden="true"></span><strong>Náutica · Leads</strong></div>
       <span id="demo-badge" class="badge badge-warn" hidden title="Sin credenciales de WhatsApp: los mensajes no salen">MODO DEMO</span>
+      <a id="demo-cliente" class="btn btn-ghost btn-sm" href="/cliente.html" target="_blank" rel="noopener" hidden>📱 Simular cliente</a>
       <nav class="tabs" id="tabs">
         <a href="#bandeja" data-tab="bandeja">Bandeja</a>
         <a href="#metricas" data-tab="metricas" data-admin>Métricas</a>

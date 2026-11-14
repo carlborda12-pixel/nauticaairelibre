@@ -36,6 +36,32 @@ En **Configuración → Simulador** podés hacer de cuenta que escribe un client
 
 `npm test` corre las pruebas de los flujos: toma, reloj de 20 min, titularidad, zonas, horario, ventana de 24 h, métricas, firma del webhook y permisos.
 
+## Demostración pública para el cliente
+
+Con `DEMO_MODE=1`, y siempre que WhatsApp **no** esté conectado, el sistema:
+
+- Carga solo los datos de ejemplo al arrancar.
+- Muestra en el login botones para entrar con un clic como cualquier usuario. La clave de todos es `demo2026`.
+- Habilita **`/cliente.html`**, un simulador tipo WhatsApp donde el cliente escribe como si fuera un comprador y ve las respuestas del vendedor.
+- Pone el reloj en 3 minutos y lo hace correr a cualquier hora, para que se vea funcionar en la prueba.
+- Agrega en Configuración el botón **Reiniciar demostración**.
+
+### Publicarla gratis en Render
+
+1. Subí el proyecto a un repositorio de GitHub.
+2. En render.com: **New → Web Service**, elegí el repo; Render detecta el `Dockerfile`. Elegí la instancia **Free**.
+3. En las variables de entorno poné `DEMO_MODE=1` y `NODE_ENV=production`. No hace falta nada más.
+4. Te da una URL `https://algo.onrender.com`. Pasale al cliente esa URL y `https://algo.onrender.com/cliente.html`.
+
+En el plan gratis, si nadie entra durante 15 minutos el servicio se duerme y tarda cerca de un minuto en despertar: abrí el link un minuto antes de mostrarlo. Al dormirse se borra lo que se haya probado y vuelve con los datos de ejemplo, así que se reinicia sola.
+
+### Mostrarla en vivo desde tu compu (sin publicar)
+
+```bash
+DEMO_MODE=1 npm start
+cloudflared tunnel --url http://localhost:3000   # da un link https://….trycloudflare.com temporal
+```
+
 ## Puesta en producción
 
 ### 1. Servidor

@@ -10,6 +10,14 @@ const api = require('./api');
 
 auth.seedUsers();
 
+if (config.demoMode) {
+  const { db } = require('./db');
+  if (db.prepare('SELECT COUNT(*) n FROM leads').get().n === 0) {
+    const n = require('./demo').cargarDemo();
+    console.log(`[demo] ${n} consultas de ejemplo cargadas.`);
+  }
+}
+
 const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
@@ -48,6 +56,9 @@ app.post('/webhook', express.raw({ type: '*/*', limit: '2mb' }), (req, res) => {
   }
 });
 
+// ---------- Simulador público de cliente (solo modo demo) ----------
+if (config.demoMode) app.use('/demo', express.json({ limit: '20kb' }), require('./demo-routes'));
+
 // ---------- API del panel ----------
 app.use('/api', express.json({ limit: '200kb' }), auth.requireAjaxHeader, api);
 
@@ -63,6 +74,7 @@ if (require.main === module) {
   app.listen(config.port, () => {
     console.log(`Náutica Leads escuchando en ${config.baseUrl} (puerto ${config.port})`);
     if (config.demo) console.log('⚠ MODO DEMO: sin credenciales de WhatsApp, los mensajes salientes no se envían.');
+    if (config.demoMode) console.log(`★ Demostración pública activa: clave de todos los usuarios "${config.demoClave}", simulador en /cliente.html`);
   });
 }
 

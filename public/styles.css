@@ -236,3 +236,15 @@ details.tabla-datos summary { cursor: pointer; color: var(--text-2); font-size: 
   .msg { max-width: 88%; }
   .page { padding: .9rem; }
 }
+
+/* ---------- Acceso rápido de la demostración ---------- */
+.demo-access { border-top: 1px solid var(--line); padding-top: .9rem; display: grid; gap: .5rem; }
+.demo-access p { margin: 0; font-size: .86rem; color: var(--text-2); }
+.demo-access .grid { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; }
+.demo-access .btn { justify-content: flex-start; }
+.demo-access .btn small { color: var(--muted); font-weight: 400; }
+.demo-access a.cli { font-size: .88rem; }
+#demo-cliente { color: #fff; border: 1px solid rgba(255,255,255,.3); }
+.login-card { grid-template-columns: minmax(0, 1fr); }
+.demo-access .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.demo-access .btn { white-space: normal; text-align: left; }

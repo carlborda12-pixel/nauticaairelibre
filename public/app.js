@@ -105,6 +105,26 @@ function mostrarLogin() {
   $('#v-app').hidden = true; $('#v-login').hidden = false;
   S.es?.close(); S.es = null;
   setTimeout(() => $('#f-login [name=usuario]').focus(), 30);
+  accesoDemo();
+}
+
+// En la demostración: entrar con un clic con cualquier rol
+async function accesoDemo() {
+  const box = $('#demo-access');
+  let info;
+  try { info = await fetch('/api/demo-info').then((r) => r.json()); } catch { return; }
+  if (!info?.demo) { box.hidden = true; return; }
+  const entrar = intentar(async (usuario) => {
+    await api('POST', '/login', { usuario, clave: info.clave });
+    await iniciar();
+  });
+  box.replaceChildren(
+    h('p', null, h('b', null, 'Demostración. '), 'Entrá con un clic como:'),
+    h('div', { class: 'grid' }, info.usuarios.map((u) => h('button', { class: 'btn', type: 'button', onclick: () => entrar(u.usuario) },
+      u.nombre, ' ', h('small', null, u.rol === 'admin' ? '(gerencia)' : '(vendedor)')))),
+    h('a', { class: 'cli', href: '/cliente.html', target: '_blank', rel: 'noopener' }, '📱 Abrir el simulador de cliente (escribí como comprador)'),
+  );
+  box.hidden = false;
 }
 
 $('#f-login').addEventListener('submit', async (e) => {
@@ -146,6 +166,7 @@ async function iniciar() {
   $('#v-login').hidden = true; $('#v-app').hidden = false;
   $('#user-name').textContent = `${S.me.nombre} ▾`;
   $('#demo-badge').hidden = !me.demo;
+  $('#demo-cliente').hidden = !me.demoMode;
   for (const el of $$('[data-admin]')) el.hidden = !esAdmin();
   if (!S.catalogo.length) {
     const { productos } = await api('GET', '/catalogo');
@@ -813,6 +834,18 @@ const cargarConfig = intentar(async () => {
       h('select', { name: 'rol', style: 'max-width:170px' }, h('option', { value: 'vendedor' }, 'Vendedor'), h('option', { value: 'admin' }, 'Gerencia/Admin')),
       h('button', { class: 'btn' }, '+ Agregar usuario'))),
   ];
+
+  if (S.cfg.demoMode) {
+    secciones.unshift(h('div', { class: 'card' }, h('h3', null, 'Demostración'),
+      h('p', { class: 'small muted' }, 'Vuelve todo a los datos de ejemplo iniciales. Borra lo que se haya probado.'),
+      h('button', { class: 'btn btn-danger', onclick: intentar(async () => {
+        const ok = await dialogo({ titulo: '¿Reiniciar la demostración?', cuerpo: [h('p', { class: 'muted' }, 'Se borran todas las consultas y se cargan de nuevo los datos de ejemplo.')], ok: 'Reiniciar', peligro: true });
+        if (!ok) return;
+        await api('POST', '/admin/demo/reset');
+        toast('Demostración reiniciada.');
+        cargarConfig();
+      }) }, 'Reiniciar demostración')));
+  }
 
   if (S.cfg.simulador) {
     const fTel = h('input', { name: 'telefono', placeholder: '376 4123456', required: true, inputmode: 'tel' });

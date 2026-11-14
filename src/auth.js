@@ -114,8 +114,9 @@ function seedUsers() {
   const lines = ['Credenciales iniciales — Náutica Aire Libre (cada uno debe cambiarla al ingresar)', ''];
   const ins = db.prepare('INSERT INTO users(nombre,usuario,pass_hash,rol,recibe_leads,created_at) VALUES(?,?,?,?,?,?)');
   for (const u of iniciales) {
-    const pass = randomPassword();
+    const pass = config.demoMode ? config.demoClave : randomPassword();
     ins.run(u.nombre, u.usuario, hashPassword(pass), u.rol, u.recibe, Date.now());
+    if (config.demoMode) db.prepare('UPDATE users SET debe_cambiar_pass = 0 WHERE usuario = ?').run(u.usuario);
     lines.push(`${u.nombre.padEnd(16)} usuario: ${u.usuario.padEnd(10)} clave: ${pass}`);
   }
   const file = path.join(config.dataDir, 'credenciales-iniciales.txt');
