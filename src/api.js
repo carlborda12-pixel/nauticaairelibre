@@ -30,7 +30,7 @@ const idParam = (req) => {
   if (!Number.isInteger(id) || id <= 0) throw new ErrorNegocio('Id inválido.');
   return id;
 };
-const DUMMY_HASH = auth.hashPassword('nunca-coincide-' + Math.random());
+const DUMMY_HASH = auth.hashPassword(require('node:crypto').randomBytes(16).toString('hex'));
 const str = (v, max = 200) => String(v ?? '').trim().slice(0, max);
 
 // ---------------- Sesión ----------------
@@ -338,7 +338,7 @@ r.post('/admin/simular', auth.requireAdmin, h((req) => {
   if (!texto) throw new ErrorNegocio('Escribí el mensaje del cliente.');
   const lead = engine.procesarEntrante({
     waId, nombre: str(req.body?.nombre, 60) || null,
-    msg: { id: `sim-${Date.now()}-${Math.random().toString(36).slice(2)}`, type: 'text', text: { body: texto }, timestamp: String(Math.floor(Date.now() / 1000)) },
+    msg: { id: `sim-${require('node:crypto').randomUUID()}`, type: 'text', text: { body: texto }, timestamp: String(Math.floor(Date.now() / 1000)) },
   });
   return { lead_id: lead?.id };
 }));

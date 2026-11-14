@@ -108,12 +108,25 @@ function mostrarLogin() {
   accesoDemo();
 }
 
-// En la demostración: entrar con un clic con cualquier rol
+// En la demostración: se entra directo como Gerencia, sin clave
+let demoInfo = null;
+async function infoDemo() {
+  if (demoInfo) return demoInfo;
+  try { demoInfo = await fetch('/api/demo-info').then((r) => r.json()); } catch { demoInfo = { demo: false }; }
+  return demoInfo;
+}
+async function cambiarUsuarioDemo(usuario) {
+  const info = await infoDemo();
+  await api('POST', '/login', { usuario, clave: info.clave });
+  S.es?.close(); S.es = null; S.sel = null; S.prevPool = null; S.prevUnread = null; S.renderedLead = null;
+  if (location.hash && location.hash !== '#bandeja') location.hash = 'bandeja';
+  await iniciar();
+}
 async function accesoDemo() {
   const box = $('#demo-access');
-  let info;
-  try { info = await fetch('/api/demo-info').then((r) => r.json()); } catch { return; }
+  const info = await infoDemo();
   if (!info?.demo) { box.hidden = true; return; }
+  if (!sessionStorage.getItem('nal_salio')) { try { await cambiarUsuarioDemo('gerencia'); return; } catch { /* muestra los botones */ } }
   const entrar = intentar(async (usuario) => {
     await api('POST', '/login', { usuario, clave: info.clave });
     await iniciar();
@@ -138,7 +151,7 @@ $('#f-login').addEventListener('submit', async (e) => {
   } catch (err) { $('#login-error').textContent = err.message; }
 });
 
-$('#btn-logout').addEventListener('click', intentar(async () => { await api('POST', '/logout'); mostrarLogin(); }));
+$('#btn-logout').addEventListener('click', intentar(async () => { await api('POST', '/logout'); try { sessionStorage.setItem('nal_salio', '1'); } catch { /* sin almacenamiento */ } mostrarLogin(); }));
 $('#btn-clave').addEventListener('click', () => cambiarClave(false));
 
 async function cambiarClave(obligatorio) {
@@ -167,6 +180,13 @@ async function iniciar() {
   $('#user-name').textContent = `${S.me.nombre} ▾`;
   $('#demo-badge').hidden = !me.demo;
   $('#demo-cliente').hidden = !me.demoMode;
+  $('#demo-ver').hidden = !me.demoMode;
+  if (me.demoMode) {
+    const info = await infoDemo();
+    const sel = $('#demo-user');
+    sel.replaceChildren(...(info.usuarios || []).map((u) => h('option', { value: u.usuario, selected: u.nombre === S.me.nombre }, `${u.nombre}${u.rol === 'admin' ? ' (gerencia)' : ' (vendedor)'}`)));
+    sel.onchange = intentar(async () => { await cambiarUsuarioDemo(sel.value); toast(`Ahora ves el sistema como ${S.me.nombre}.`); });
+  }
   for (const el of $$('[data-admin]')) el.hidden = !esAdmin();
   if (!S.catalogo.length) {
     const { productos } = await api('GET', '/catalogo');

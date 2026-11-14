@@ -1,5 +1,6 @@
 'use strict';
 // Datos de ejemplo (últimas 2 semanas) para mostrar el sistema. Solo en modo demo.
+const crypto = require('node:crypto');
 const { db, tx, setSetting } = require('./db');
 const engine = require('./engine');
 
@@ -27,9 +28,9 @@ function cargarDemo() {
 
   function crear({ diasAtras, horaLocal, area, nombre, producto, origen, texto }) {
     const base = new Date(Date.now() - diasAtras * D);
-    base.setUTCHours(horaLocal + 3, Math.floor(Math.random() * 60), 0, 0);
+    base.setUTCHours(horaLocal + 3, crypto.randomInt(60), 0, 0);
     const ts = Math.min(base.getTime(), Date.now() - 5 * MIN);
-    const waId = `549${area}${String(4000000 + Math.floor(Math.random() * 5999999)).slice(0, 10 - area.length)}`;
+    const waId = `549${area}${String(4000000 + crypto.randomInt(5999999)).slice(0, 10 - area.length)}`;
     const p = producto && prod(producto);
     const body = texto || (p ? `Hola! Quiero información sobre: ${p.nombre} (ref ${p.codigo}-${origen})` : 'Hola, buenas tardes. Quería consultar precios');
     const lead = engine.procesarEntrante({ waId, nombre, msg: { id: `demo-in-${++seq}`, type: 'text', text: { body }, timestamp: String(Math.floor(ts / 1000)) } });

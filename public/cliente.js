@@ -19,8 +19,8 @@ const hora = (t) => new Date(t).toLocaleTimeString('es-AR', { hour: '2-digit', m
 
 function nuevoNumero(area) {
   const resto = 10 - area.length;
-  let n = '';
-  for (let i = 0; i < resto; i++) n += Math.floor(Math.random() * 10);
+  const dig = crypto.getRandomValues(new Uint8Array(resto));
+  let n = Array.from(dig, (x) => x % 10).join('');
   if (n[0] === '0') n = '4' + n.slice(1);
   return `549${area}${n}`;
 }

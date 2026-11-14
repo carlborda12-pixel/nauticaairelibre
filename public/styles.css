@@ -248,3 +248,7 @@ details.tabla-datos summary { cursor: pointer; color: var(--text-2); font-size: 
 .login-card { grid-template-columns: minmax(0, 1fr); }
 .demo-access .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .demo-access .btn { white-space: normal; text-align: left; }
+
+.demo-ver { display: inline-flex; align-items: center; gap: .4rem; color: #c9d6e3; font-size: .85rem; }
+.demo-ver select { width: auto; min-height: 30px; padding: .2rem .5rem; background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.3); }
+.demo-ver select option { color: #0b0b0b; }
