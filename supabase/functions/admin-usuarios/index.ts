@@ -24,11 +24,11 @@ Deno.serve(async (req) => {
     const { data: existe } = await sb.from('perfiles').select('id').eq('usuario', user).maybeSingle();
     if (existe) return error('Ese usuario ya existe.');
     const clave = claveTemporal();
-    const { data, error: e } = await sb.auth.admin.createUser({ email: `${user}@${DOMINIO}`, password: clave, email_confirm: true });
+    const { data, error: e } = await sb.auth.admin.createUser({ email: `${user}@${DOMINIO}`, password: clave, email_confirm: true, user_metadata: { debe_cambiar_pass: true } });
     if (e || !data.user) return error(`No se pudo crear: ${e?.message}`);
     const { error: e2 } = await sb.from('perfiles').insert({ id: data.user.id, nombre, usuario: user, rol, recibe_leads: rol === 'vendedor' });
     if (e2) { await sb.auth.admin.deleteUser(data.user.id); return error(`No se pudo crear el perfil: ${e2.message}`); }
-    return json({ clave });
+    return json({ clave, id: data.user.id });
   }
 
   if (b.accion === 'reset') {

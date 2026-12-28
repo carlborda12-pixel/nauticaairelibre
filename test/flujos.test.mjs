@@ -52,7 +52,7 @@ before(async () => {
   await db.connect();
   await db.query("set client_min_messages = warning");
   for (const f of ['test/bootstrap.sql', 'supabase/migrations/20261115000001_esquema.sql', 'supabase/migrations/20261115000002_catalogo.sql',
-    'supabase/migrations/20261116000001_provincia_y_canal.sql', 'supabase/migrations/20261122000001_chat_equipo.sql', 'supabase/migrations/20261123000001_volumen.sql', 'supabase/migrations/20261127000001_asignacion_privacidad.sql', 'supabase/migrations/20261128000001_enviar_multimedia.sql', 'supabase/migrations/20261129000001_lineas.sql', 'supabase/migrations/20261207000001_videollamada.sql']) {
+    'supabase/migrations/20261116000001_provincia_y_canal.sql', 'supabase/migrations/20261122000001_chat_equipo.sql', 'supabase/migrations/20261123000001_volumen.sql', 'supabase/migrations/20261127000001_asignacion_privacidad.sql', 'supabase/migrations/20261128000001_enviar_multimedia.sql', 'supabase/migrations/20261129000001_lineas.sql', 'supabase/migrations/20261207000001_videollamada.sql', 'supabase/migrations/20261211000001_reparto_gerencia_y_censura.sql']) {
     await db.query(readFileSync(f, 'utf8'));
   }
   for (const [usuario, nombre, rol, recibe] of [
@@ -63,6 +63,8 @@ before(async () => {
     U[usuario] = id;
   }
   await sql(`update ajustes set valor = '{"activo": false, "dias": [], "desde": "08:00", "hasta": "20:00"}' where clave = 'horario'`);
+  // Las pruebas de siempre usan el reparto automático; las del reparto por gerencia lo cambian al final
+  await sql(`update ajustes set valor = '"automatico"' where clave = 'reparto'`);
 });
 after(async () => { await db?.end(); });
 
@@ -522,4 +524,126 @@ test('link de videollamada: cada uno guarda el suyo, gerencia el de cualquiera',
   await db.query('begin'); await db.query('set local role anon');
   await assert.rejects(db.query("select public.guardar_link_video('https://x.com/abc')"), /permission denied/);
   await db.query('rollback');
+});
+
+test('censura de números: qué se tapa y qué no', async () => {
+  const c = async (t) => (await sql('select public.censurar_telefonos($1) r', [t]))[0].r;
+  assert.equal(await c('Llamame al 3764 123456'), 'Llamame al [número oculto]');
+  assert.equal(await c('mi cel +54 9 376 412-3456 gracias'), 'mi cel [número oculto] gracias');
+  assert.equal(await c('Es el (0376) 15-4123456'), 'Es el [número oculto]');
+  assert.equal(await c('3764123456 o 3794000000'), '[número oculto] o [número oculto]');
+  // No se tocan precios, montos con miles, fechas ni números cortos
+  for (const t of ['Sale $ 45.000.000', 'USD 38000000 final', 'u$s 1250000', 'Te transfiero 12.345.678', 'Paso el 11-12-2026', 'Eclipse 190, motor 115 hp', 'Código 1234567']) {
+    assert.equal(await c(t), t, t);
+  }
+  assert.equal(await c(null), null);
+});
+
+test('números censurados para vendedores en chat, bandeja, avisos y chat guardado', async () => {
+  await sql('delete from notificaciones');
+  const r = await entra('5493764999001', 'Hola! Agendá mi otro número: 376 4555-777. Precio $ 45.000.000?', { nombre: 'Rocío' });
+  await como('gerencia', 'select public.reasignar_lead($1, $2)', [r.lead_id, U.juanchi]);
+  // Vendedor: tapado en el chat y en la bandeja
+  const v = (await como('juanchi', 'select public.ver_lead($1) r', [r.lead_id]))[0].r;
+  const txt = v.mensajes.find((m) => m.direccion === 'in').cuerpo;
+  assert.equal(txt, 'Hola! Agendá mi otro número: [número oculto]. Precio $ 45.000.000?');
+  const fila = (await como('juanchi', "select public.listar_leads('mios','') r"))[0].r.leads.find((l) => l.id === r.lead_id);
+  assert.match(fila.ultimo_texto, /\[número oculto\]/);
+  assert.doesNotMatch(fila.ultimo_texto, /4555/);
+  const exp = (await como('juanchi', 'select public.exportar_chat($1) r', [r.lead_id]))[0].r;
+  assert.ok(exp.mensajes.every((m) => !/4555/.test(m.cuerpo || '')));
+  // Aviso al celular: tapado para todos
+  const avisos = await sql('select cuerpo from notificaciones');
+  assert.ok(avisos.length && avisos.every((a) => !/4555/.test(a.cuerpo)));
+  // Gerencia ve el número completo
+  const g = (await como('gerencia', 'select public.ver_lead($1) r', [r.lead_id]))[0].r;
+  assert.match(g.mensajes.find((m) => m.direccion === 'in').cuerpo, /376 4555-777/);
+  // Leer la tabla directo: sin acceso al texto
+  await assert.rejects(como('juanchi', 'select cuerpo from mensajes where lead_id = $1', [r.lead_id]), /permission denied/);
+  const ok = await como('juanchi', 'select id, lead_id from mensajes where lead_id = $1', [r.lead_id]);
+  assert.ok(ok.length >= 1);
+});
+
+test('reparto por gerencia: nada se reparte solo y gerencia ubica a cada cliente', async () => {
+  await assert.rejects(como('jorge', "select public.guardar_reparto('gerencia')"), /Solo gerencia/);
+  assert.equal((await como('gerencia', "select public.guardar_reparto('gerencia') r"))[0].r, 'gerencia');
+  assert.equal((await como('jorge', 'select public.mi_config() r'))[0].r.reparto, 'gerencia');
+  await sql('delete from notificaciones');
+
+  // Entra por Corrientes (línea con vendedor Jorge): igual queda sin asignar
+  const a = await entra('5493794888001', 'Hola, info de la Eclipse', { nombre: 'Martina', phone_number_id: 'PN-CTES' });
+  let l = await lead(a.lead_id);
+  assert.equal(l.estado, 'pendiente');
+  assert.equal(l.asignado_a, null);
+  const av = await sql('select titulo, destinatarios from notificaciones');
+  assert.ok(av.length === 1 && /asignala/.test(av[0].titulo));
+  assert.deepEqual(av[0].destinatarios.sort(), [U.gerencia, U.admin].sort());
+
+  // Los vendedores no la ven, no la pueden tomar ni responder
+  const pool = (await como('jorge', "select public.listar_leads('pool','') r"))[0].r;
+  assert.equal(pool.leads.length, 0);
+  assert.equal(pool.counts.pool, 0);
+  await assert.rejects(como('jorge', 'select public.ver_lead($1)', [a.lead_id]), /otro vendedor/);
+  await assert.rejects(como('jorge', 'select public.tomar_lead($1)', [a.lead_id]), /asigna gerencia/);
+  assert.equal((await como('jorge', 'select count(*)::int n from leads where id = $1', [a.lead_id]))[0].n, 0);
+  // Gerencia sí
+  const gp = (await como('gerencia', "select public.listar_leads('pool','') r"))[0].r;
+  assert.ok(gp.leads.some((x) => x.id === a.lead_id) && gp.counts.pool >= 1);
+
+  // Gerencia la ubica con Cristian: el cliente queda con él
+  await como('gerencia', 'select public.reasignar_lead($1, $2)', [a.lead_id, U.cristian]);
+  assert.equal((await sql('select vendedor_fijo from contactos where wa_id = $1', ['5493794888001']))[0].vendedor_fijo, U.cristian);
+  assert.ok((await como('cristian', 'select public.ver_lead($1) r', [a.lead_id]))[0].r);
+
+  // Si no responde a tiempo: sigue siendo suya y se avisa a gerencia
+  await sql('delete from notificaciones');
+  await sql("update leads set vence_at = now() - interval '1 minute' where id = $1", [a.lead_id]);   // se le pasó el plazo
+  await tick(0);
+  l = await lead(a.lead_id);
+  assert.equal(l.estado, 'asignado');
+  assert.equal(l.asignado_a, U.cristian);
+  const t = await sql('select titulo, destinatarios from notificaciones where url = $1', [`/#lead/${a.lead_id}`]);
+  assert.ok(t.length === 1 && /no respondió/.test(t[0].titulo) && !t[0].destinatarios.includes(U.jorge));
+  await tick(60);   // no se repite
+  assert.equal((await sql('select count(*)::int n from notificaciones where url = $1', [`/#lead/${a.lead_id}`]))[0].n, 1);
+
+  // Vuelve a escribir más adelante (consulta cerrada): le llega directo a Cristian
+  await como('cristian', "select public.cerrar_lead($1, 'perdido')", [a.lead_id]);
+  const b = await entra('5493794888001', 'Hola de nuevo', { phone_number_id: 'PN-CTES' });
+  l = await lead(b.lead_id);
+  assert.equal(l.asignado_a, U.cristian);
+  assert.equal(l.motivo_asignacion, 'cliente asignado');
+
+  // Cristian la devuelve: vuelve a «Sin asignar», el cliente se libera y se avisa a gerencia
+  await sql('delete from notificaciones');
+  await como('cristian', 'select public.liberar_lead($1)', [b.lead_id]);
+  l = await lead(b.lead_id);
+  assert.equal(l.estado, 'pendiente');
+  assert.equal((await sql('select vendedor_fijo from contactos where wa_id = $1', ['5493794888001']))[0].vendedor_fijo, null);
+  const d = await sql('select titulo, destinatarios from notificaciones');
+  assert.ok(d.length === 1 && /devolvió/.test(d[0].titulo) && d[0].destinatarios.every((x) => [U.gerencia, U.admin].includes(x)));
+
+  // Asignar varias de una vez también ubica a los clientes
+  const c1 = await entra('5493794888002', 'Consulta A', { phone_number_id: 'PN-CTES' });
+  const c2 = await entra('5493794888003', 'Consulta B', { phone_number_id: 'PN-CTES' });
+  await como('gerencia', 'select public.asignar_leads($1, $2)', [[c1.lead_id, c2.lead_id], U.juanchi]);
+  const fijos = await sql("select vendedor_fijo from contactos where wa_id in ('5493794888002','5493794888003')");
+  assert.ok(fijos.every((f) => f.vendedor_fijo === U.juanchi));
+
+  // Volver al automático: la línea vuelve a repartir
+  await como('gerencia', "select public.guardar_reparto('automatico')");
+  const e = await entra('5493794888009', 'Hola', { phone_number_id: 'PN-CTES' });
+  assert.equal((await lead(e.lead_id)).asignado_a, U.jorge);
+  await como('gerencia', "select public.guardar_reparto('gerencia')");
+});
+
+test('WhatsApp de los usuarios del equipo', async () => {
+  assert.equal((await como('gerencia', 'select public.guardar_telefono_usuario($1, $2) r', [U.jorge, '3764 64-6348']))[0].r, '5493764646348');
+  assert.equal((await como('gerencia', 'select public.guardar_telefono_usuario($1, $2) r', [U.cristian, '+54 379 4003779']))[0].r, '5493794003779');
+  assert.equal((await como('gerencia', 'select public.guardar_telefono_usuario($1, $2) r', [U.juanchi, '03794227420']))[0].r, '5493794227420');
+  await assert.rejects(como('gerencia', 'select public.guardar_telefono_usuario($1, $2)', [U.jorge, '1234']), /inválido/);
+  await assert.rejects(como('jorge', 'select public.guardar_telefono_usuario($1, $2)', [U.jorge, '3764646348']), /Solo gerencia/);
+  const us = (await como('gerencia', 'select public.admin_usuarios() r'))[0].r;
+  assert.equal(us.find((u) => u.usuario === 'jorge').telefono, '5493764646348');
+  assert.equal((await como('gerencia', "select public.guardar_telefono_usuario($1, '') r", [U.jorge]))[0].r, null);
 });
