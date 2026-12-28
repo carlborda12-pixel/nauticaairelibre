@@ -92,6 +92,7 @@
       if (e2) throw new Error(e2.message);
       return { ok: true };
     }
+    if (method === 'PUT' && p === '/admin/reparto') return { modo: await rpc('guardar_reparto', { p_modo: String(body.modo || '') }) };
     if (method === 'PUT' && p === '/me/videollamada') return { link: await rpc('guardar_link_video', { p_link: String(body.link || '') }) };
     if (method === 'POST' && p === '/push/subscribe') return rpc('guardar_suscripcion', { p_sub: body.sub });
 
@@ -162,6 +163,7 @@
     if (method === 'GET' && p === '/admin/usuarios') return { usuarios: await rpc('admin_usuarios') };
     if (method === 'POST' && p === '/admin/usuarios') return fn('admin-usuarios', { accion: 'crear', ...body });
     if ((m = p.match(/^\/admin\/usuarios\/([0-9a-f-]+)$/)) && method === 'PATCH') return rpc('admin_actualizar_usuario', { p_id: m[1], p: body });
+    if ((m = p.match(/^\/admin\/usuarios\/([0-9a-f-]+)\/telefono$/)) && method === 'PUT') return { telefono: await rpc('guardar_telefono_usuario', { p_user: m[1], p_tel: String(body.telefono || '') }) };
     if ((m = p.match(/^\/admin\/usuarios\/([0-9a-f-]+)\/videollamada$/)) && method === 'PUT') return { link: await rpc('guardar_link_video', { p_link: String(body.link || ''), p_user: m[1] }) };
     if ((m = p.match(/^\/admin\/usuarios\/([0-9a-f-]+)\/reset-clave$/))) return fn('admin-usuarios', { accion: 'reset', id: m[1] });
     if (method === 'GET' && p === '/admin/config') {

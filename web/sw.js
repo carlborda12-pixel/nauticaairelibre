@@ -1,5 +1,5 @@
 /* Service worker: avisos push y caché mínima del panel (instalable como app). */
-const CACHE = 'nal-v11';
+const CACHE = 'nal-v13';
 const SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/backend.js', '/tema.js', '/fonts/inter-latin-wght-normal.woff2', '/fonts/space-grotesk-latin-wght-normal.woff2', '/vendor/supabase.js', '/vendor/qrcode.js', '/grabador-worklet.js', '/mp3-worker.js', '/vendor/lame.min.js', '/logo.png', '/favicon-48.png', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {

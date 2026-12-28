@@ -230,8 +230,20 @@ async function iniciar() {
   prepararPush();
   if (S.me.debe_cambiar_pass) cambiarClave(true);
   if (!esAdmin() && S.vista === 'todos') S.vista = 'pool';
+  if (!esAdmin() && repartoGerencia() && S.vista === 'pool') S.vista = 'mios';
+  prepararPestanasReparto();
   ruta();
 }
+
+// Con reparto por gerencia: los vendedores no tienen bolsa y gerencia la ve como «Sin asignar»
+function prepararPestanasReparto() {
+  const b = $('[data-vista=pool]'); if (!b) return;
+  b.hidden = repartoGerencia() && !esAdmin();
+  b.firstChild.textContent = repartoGerencia() ? 'Sin asignar ' : 'Sin tomar ';
+  if (b.hidden && S.vista === 'pool') S.vista = 'mios';
+}
+const textoPool = (resta) => (repartoGerencia() ? (resta < 0 ? `Sin asignar ${reloj(resta)}` : `Sin asignar · ${reloj(resta)}`)
+  : (resta < 0 ? `Sin atender ${reloj(resta)}` : `Sin tomar · ${reloj(resta)}`));
 
 // Menús desplegables: se cierran al tocar afuera o con Escape
 document.addEventListener('click', (e) => { for (const d of $$('details.dropdown[open]')) if (!d.contains(e.target)) d.open = false; });
@@ -352,7 +364,7 @@ const cargarMas = intentar(async (e) => {
 function badgeReloj(l) {
   if (l.estado === 'pendiente') {
     const resta = (l.vence_at || l.created_at) - ahora();
-    return h('span', { class: `badge ${resta < 0 ? 'badge-crit' : 'badge-warn'}`, dataset: { vence: l.vence_at || '', modo: 'pool' } }, resta < 0 ? `Sin atender ${reloj(resta)}` : `Sin tomar · ${reloj(resta)}`);
+    return h('span', { class: `badge ${resta < 0 ? 'badge-crit' : 'badge-warn'}`, dataset: { vence: l.vence_at || '', modo: 'pool' } }, textoPool(resta));
   }
   if (l.estado === 'asignado' && !l.primera_respuesta_at && l.vence_at) {
     const resta = l.vence_at - ahora();
@@ -383,7 +395,7 @@ function renderLista() {
   $('#c-todos').textContent = S.counts.todos ?? 0;
   const ul = $('#lista');
   if (!S.leads.length) {
-    const vacio = { pool: 'No hay consultas sin tomar. 👌', mios: 'No tenés consultas abiertas.', todos: 'No hay consultas abiertas.', cerrados: 'Todavía no hay consultas cerradas.' };
+    const vacio = { pool: repartoGerencia() ? 'No hay consultas sin asignar. 👌' : 'No hay consultas sin tomar. 👌', mios: 'No tenés consultas abiertas.', todos: 'No hay consultas abiertas.', cerrados: 'Todavía no hay consultas cerradas.' };
     ul.replaceChildren(h('li', { class: 'list-empty' }, S.q ? 'Sin resultados.' : vacio[S.vista]));
     return;
   }
@@ -446,10 +458,10 @@ setInterval(() => {
     const v = Number(el.dataset.vence); if (!v) continue;
     const resta = v - ahora();
     if (el.dataset.modo === 'pool') {
-      el.textContent = resta < 0 ? `Sin atender ${reloj(resta)}` : `Sin tomar · ${reloj(resta)}`;
+      el.textContent = textoPool(resta);
       el.className = `badge ${resta < 0 ? 'badge-crit' : 'badge-warn'}`;
     } else if (el.dataset.modo === 'resp') {
-      el.textContent = resta < 0 ? 'Vuelve a la bolsa…' : `Responder · ${reloj(resta)}`;
+      el.textContent = resta < 0 ? (repartoGerencia() ? 'Se avisó a gerencia' : 'Vuelve a la bolsa…') : `Responder · ${reloj(resta)}`;
       el.className = `badge ${resta < 5 * 60e3 ? 'badge-crit' : 'badge-warn'}`;
     } else if (el.dataset.modo === 'banner') {
       el.textContent = resta < 0 ? 'se terminó el tiempo' : reloj(resta);
@@ -463,7 +475,9 @@ function cerrarDetalle() {
   $('#t-bandeja').classList.remove('has-detail');
   $('#detalle').replaceChildren(h('div', { class: 'empty' },
     h('p', { class: 'empty-title' }, 'Elegí una consulta'),
-    h('p', null, 'Las consultas nuevas aparecen en ', h('b', null, 'Sin tomar'), '. El primero que la toma o responde se la queda.')));
+    repartoGerencia()
+      ? h('p', null, esAdmin() ? ['Las consultas nuevas aparecen en ', h('b', null, 'Sin asignar'), ': elegí a qué vendedor se la pasás.'] : ['Acá aparecen las consultas que gerencia te asigna.'])
+      : h('p', null, 'Las consultas nuevas aparecen en ', h('b', null, 'Sin tomar'), '. El primero que la toma o responde se la queda.')));
   renderLista();
 }
 
@@ -551,18 +565,20 @@ function renderHead() {
 
   // Una sola acción principal, según el momento de la consulta
   let principal = null;
-  if (l.estado === 'pendiente') principal = h('button', { class: 'btn btn-primary', onclick: tomar }, 'Tomar');
+  if (l.estado === 'pendiente' && repartoGerencia()) principal = esAdmin() ? h('button', { class: 'btn btn-primary', onclick: reasignarLead }, 'Asignar') : null;
+  else if (l.estado === 'pendiente') principal = h('button', { class: 'btn btn-primary', onclick: tomar }, 'Tomar');
   else if (mia || (ajena && puedoEditar() && !esAdmin())) principal = h('button', { class: 'btn btn-good', onclick: marcarVenta }, 'Vendido');
   else if (ajena && esAdmin()) principal = h('button', { class: 'btn btn-primary', onclick: reasignarLead }, 'Reasignar');
   else if (l.estado === 'cerrado' && puedoEditarCerrado()) principal = h('button', { class: 'btn', onclick: reabrir }, 'Reabrir');
 
   // El resto va al menú "Más"
   const items = [];
-  if (esAdmin() && l.estado !== 'cerrado' && !(ajena && esAdmin())) items.push(['ico-user-plus', asignarTxt, reasignarLead]);
+  if (esAdmin() && l.estado !== 'cerrado' && !(ajena && esAdmin()) && !(l.estado === 'pendiente' && repartoGerencia())) items.push(['ico-user-plus', asignarTxt, reasignarLead]);
+  if (esAdmin() && l.estado === 'pendiente' && repartoGerencia()) items.push(['ico-user', 'Atenderla yo', tomar]);
   if (l.estado === 'asignado' && puedoEditar()) {
     if (ajena && esAdmin()) items.push(['ico-trophy', 'Marcar vendido', marcarVenta]);
     items.push(['ico-x', 'Marcar perdida', marcarPerdido]);
-    items.push(['ico-undo', 'Devolver a la bolsa', liberarLead]);
+    items.push(['ico-undo', repartoGerencia() ? 'Devolver a gerencia' : 'Devolver a la bolsa', liberarLead]);
   }
   items.push(['ico-download', 'Guardar chat', guardarChat]);
   const menu = h('details', { class: 'dropdown menu-mas' },
@@ -586,6 +602,7 @@ function renderHead() {
       h('button', { class: 'btn icon-btn btn-info', onclick: () => abrirFicha(true), title: 'Datos del cliente y la consulta', 'aria-label': 'Datos del cliente y la consulta' }, h('span', { class: 'ico ico-info', 'aria-hidden': 'true' }))));
 }
 function abrirFicha(abrir) { $('#d-side')?.classList.toggle('open', abrir); }
+const repartoGerencia = () => S.cfg?.reparto === 'gerencia';
 const puedoEditarCerrado = () => esAdmin() || S.det.lead.asignado_a === S.me.id;
 
 function renderBanners() {
@@ -601,10 +618,11 @@ function renderBanners() {
     txt = ['Pasaron más de 24 h del último mensaje del cliente: solo se le puede escribir con una plantilla.', plantilla];
   } else if (l.estado === 'pendiente') {
     tipo = 'warn'; ico = 'ico-bolt';
-    txt = ['Sin tomar: el primero que responde o toca ', h('b', null, 'Tomar'), ' se la queda.'];
+    txt = repartoGerencia() ? ['Sin asignar: tocá ', h('b', null, 'Asignar'), ' y elegí qué vendedor la atiende. El cliente queda con ese vendedor.']
+      : ['Sin tomar: el primero que responde o toca ', h('b', null, 'Tomar'), ' se la queda.'];
   } else if (!l.primera_respuesta_at && reloj1) {
     tipo = 'warn'; ico = 'ico-clock';
-    txt = l.asignado_a === S.me.id ? ['Respondé en ', reloj1, ' o vuelve a la bolsa.'] : [`La atiende ${l.asignado_nombre}: tiene `, reloj1, ' para responder.'];
+    txt = l.asignado_a === S.me.id ? ['Respondé en ', reloj1, repartoGerencia() ? ' o se le avisa a gerencia.' : ' o vuelve a la bolsa.'] : [`La atiende ${l.asignado_nombre}: tiene `, reloj1, ' para responder.'];
   } else if (l.asignado_a !== S.me.id) {
     tipo = 'info'; ico = 'ico-user';
     txt = [`La atiende ${l.asignado_nombre}${l.motivo_asignacion ? ` (${l.motivo_asignacion})` : ''}.`];
@@ -1023,7 +1041,7 @@ function renderSide() {
     asignado: (e) => `Asignado a ${e.usuario} (${e.detalle})`,
     tomado: (e) => `${e.usuario} la tomó`,
     primera_respuesta: (e) => `${e.usuario} respondió (${minTxt(Number(e.detalle))})`,
-    liberado_timeout: (e) => `⏰ ${e.detalle}: volvió a la bolsa`,
+    liberado_timeout: (e) => (/sigue asignada/.test(e.detalle || '') ? `⏰ ${e.detalle}` : `⏰ ${e.detalle}: volvió a la bolsa`),
     liberado: (e) => `${e.usuario || 'Sistema'} la liberó${e.detalle ? ` — ${e.detalle}` : ''}`,
     alerta_gerencia: (e) => `🚨 Alerta a gerencia: ${e.detalle}`,
     reasignado: (e) => `${e.usuario} la reasignó ${e.detalle}`,
@@ -1128,7 +1146,9 @@ async function marcarPerdido() {
   } catch (e) { toast(e.message, true); }
 }
 async function liberarLead() {
-  const fd = await dialogo({ titulo: '¿Devolver a la bolsa?', cuerpo: [h('p', { class: 'muted' }, 'La consulta vuelve a "Sin tomar" y les llega aviso a los demás vendedores.')], ok: 'Liberar', peligro: true });
+  const fd = repartoGerencia()
+    ? await dialogo({ titulo: '¿Devolver a gerencia?', cuerpo: [h('p', { class: 'muted' }, 'La consulta vuelve a "Sin asignar" y gerencia decide a quién se la pasa.')], ok: 'Devolver', peligro: true })
+    : await dialogo({ titulo: '¿Devolver a la bolsa?', cuerpo: [h('p', { class: 'muted' }, 'La consulta vuelve a "Sin tomar" y les llega aviso a los demás vendedores.')], ok: 'Liberar', peligro: true });
   if (!fd) return;
   try { await api('POST', `/leads/${S.sel}/liberar`); toast('Liberada.'); location.hash = 'bandeja'; } catch (e) { toast(e.message, true); }
 }
@@ -1200,7 +1220,8 @@ function imprimirChat(x, lineas) {
 async function reasignarLead() {
   const fd = await dialogo({
     titulo: 'Asignar consulta',
-    cuerpo: [h('label', null, 'Asignar a', h('select', { name: 'user' }, S.cfg.usuarios.map((u) => h('option', { value: u.id, selected: u.id === S.det.lead.asignado_a }, `${u.nombre}${u.rol === 'admin' ? ' (gerencia)' : ''}`))))],
+    cuerpo: [h('label', null, 'Asignar a', h('select', { name: 'user' }, S.cfg.usuarios.map((u) => h('option', { value: u.id, selected: u.id === S.det.lead.asignado_a }, `${u.nombre}${u.rol === 'admin' ? ' (gerencia)' : ''}`)))),
+      repartoGerencia() && h('p', { class: 'small muted' }, 'El cliente queda con este vendedor: si vuelve a escribir, le llega directo a él.')].filter(Boolean),
     ok: 'Asignar',
   });
   if (!fd) return;
@@ -1255,7 +1276,7 @@ const cargarMetricas = intentar(async () => {
         h('thead', null, h('tr', null, ['Línea', 'Consultas', 'Atendidas', '1ª resp. (mediana)', 'Ventas', 'Monto'].map((x) => h('th', null, x)))),
         h('tbody', null, m.porLinea.map((v) => h('tr', null,
           h('td', null, v.nombre), h('td', null, v.leads), h('td', null, v.atendidos), h('td', null, minTxt(v.respuesta_mediana_min)),
-          h('td', null, v.vendidos), h('td', null, usd(v.monto_usd)))))))) : null,
+          h('td', null, v.vendidos), h('td', null, usd(v.monto_usd)))))))) : '',   // '' y no null: replaceChildren escribiría «null»
     h('div', { class: 'card' }, h('h3', null, 'Consultas por día'), columnas(m.porDia)),
     h('div', { class: 'grid-2' },
       h('div', { class: 'card' }, h('h3', null, 'Por origen'), barras(m.porOrigen)),
@@ -1403,6 +1424,8 @@ const cargarConfig = intentar(async () => {
         : 'Los mensajes se envían por la API oficial de WhatsApp.'),
       h('p', { class: 'small' }, 'URL del webhook para Meta: ', h('code', null, webhook))),
 
+    tarjetaReparto(),
+
     h('div', { class: 'card' }, h('h3', null, 'Reglas de asignación'),
       h('div', { class: 'form-grid' },
         h('label', null, 'Minutos para la primera respuesta', fMin),
@@ -1425,7 +1448,9 @@ const cargarConfig = intentar(async () => {
       h('p', { class: 'small muted' }, 'Los vendedores ven solo el nombre con el que el cliente figura en WhatsApp y no pueden buscar por número. Gerencia y administración siempre ven el número.')),
 
     h('div', { class: 'card' }, h('h3', null, 'Zonas por código de área'),
-      h('p', { class: 'small muted' }, 'Si el número del cliente empieza con alguno de estos prefijos, la consulta va directo al titular de la zona (con el mismo reloj: si no responde, vuelve a la bolsa). Desactivalo si quieren que todo sea "el primero que contesta".'),
+      h('p', { class: 'small muted' }, repartoGerencia()
+        ? 'Con "Solo gerencia asigna" las zonas no se usan. Quedan guardadas por si vuelven al reparto automático.'
+        : 'Si el número del cliente empieza con alguno de estos prefijos, la consulta va directo al titular de la zona (con el mismo reloj: si no responde, vuelve a la bolsa). Desactivalo si quieren que todo sea "el primero que contesta".'),
       h('label', { class: 'check' }, fZonAct, 'Usar zonas'),
       zonasBox,
       h('div', { class: 'row' },
@@ -1450,12 +1475,17 @@ const cargarConfig = intentar(async () => {
 
     h('div', { class: 'card' }, h('h3', null, 'Usuarios'),
       h('div', { class: 'table-wrap' }, h('table', { class: 'tbl' },
-        h('thead', null, h('tr', null, ['Nombre', 'Usuario', 'Rol', 'Recibe consultas', 'Activo', 'Link de videollamada', ''].map((x) => h('th', null, x)))),
+        h('thead', null, h('tr', null, ['Nombre', 'Usuario', 'WhatsApp', 'Rol', 'Recibe consultas', 'Activo', 'Link de videollamada', ''].map((x) => h('th', null, x)))),
         h('tbody', null, usuarios.map((u) => {
           const patch = (campo) => intentar(async (e) => { await api('PATCH', `/admin/usuarios/${u.id}`, { [campo]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }); toast('Guardado.'); cargarConfig(); });
           return h('tr', null,
-            h('td', null, u.nombre), h('td', null, u.usuario),
-            h('td', null, h('select', { onchange: patch('rol') }, h('option', { value: 'vendedor', selected: u.rol === 'vendedor' }, 'Vendedor'), h('option', { value: 'admin', selected: u.rol === 'admin' }, 'Gerencia/Admin'))),
+            h('td', null, h('input', { class: 'in-nombre', value: u.nombre, maxlength: 40, required: true, 'aria-label': 'Nombre', onchange: patch('nombre') })),
+            h('td', null, u.usuario),
+            h('td', null, h('input', { class: 'in-tel', value: u.telefono ? telLindo(u.telefono) : '', placeholder: '3764 123456', inputmode: 'tel', 'aria-label': `WhatsApp de ${u.nombre}`, onchange: intentar(async (e) => {
+              const { telefono } = await api('PUT', `/admin/usuarios/${u.id}/telefono`, { telefono: e.target.value });
+              u.telefono = telefono; e.target.value = telefono ? telLindo(telefono) : ''; toast('WhatsApp guardado.');
+            }) })),
+            h('td', null, h('select', { class: 'in-rol', onchange: patch('rol') }, h('option', { value: 'vendedor', selected: u.rol === 'vendedor' }, 'Vendedor'), h('option', { value: 'admin', selected: u.rol === 'admin' }, 'Gerencia/Admin'))),
             h('td', null, h('input', { type: 'checkbox', checked: u.recibe_leads, onchange: patch('recibe_leads') })),
             h('td', null, h('input', { type: 'checkbox', checked: u.activo, onchange: patch('activo') })),
             h('td', null, h('input', { type: 'text', inputmode: 'url', class: 'in-video', value: u.link_video || '', placeholder: 'https://meet.google.com/…', 'aria-label': `Link de videollamada de ${u.nombre}`, onchange: intentar(async (e) => {
@@ -1467,17 +1497,22 @@ const cargarConfig = intentar(async () => {
               const ok = await dialogo({ titulo: `¿Resetear la clave de ${u.nombre}?`, cuerpo: [h('p', { class: 'muted' }, 'Se genera una clave temporal y tendrá que cambiarla al ingresar.')], ok: 'Resetear' });
               if (!ok) return;
               const { clave } = await api('POST', `/admin/usuarios/${u.id}/reset-clave`);
-              await dialogo({ titulo: `Clave temporal de ${u.nombre}`, cuerpo: [h('p', { class: 'secret' }, clave), h('p', { class: 'small muted' }, 'Pasásela por un canal privado. No se vuelve a mostrar.')], ok: 'Listo', cancelar: null });
+              await mostrarAcceso(u, clave);
             }) }, 'Resetear clave')));
         })))),
       h('form', { class: 'row', style: 'margin-top:.8rem', onsubmit: intentar(async (e) => {
         e.preventDefault(); const fd = new FormData(e.target);
-        const { clave } = await api('POST', '/admin/usuarios', { nombre: fd.get('nombre'), usuario: fd.get('usuario'), rol: fd.get('rol') });
-        await dialogo({ titulo: `Usuario ${fd.get('usuario')} creado`, cuerpo: [h('p', null, 'Clave inicial:'), h('p', { class: 'secret' }, clave), h('p', { class: 'small muted' }, 'La tiene que cambiar al primer ingreso.')], ok: 'Listo', cancelar: null });
+        const nuevo = { nombre: String(fd.get('nombre')).trim(), usuario: String(fd.get('usuario')).trim().toLowerCase(), telefono: null };
+        const { clave, id } = await api('POST', '/admin/usuarios', { nombre: nuevo.nombre, usuario: nuevo.usuario, rol: fd.get('rol') });
+        if (id && String(fd.get('telefono') || '').trim()) {
+          try { nuevo.telefono = (await api('PUT', `/admin/usuarios/${id}/telefono`, { telefono: fd.get('telefono') })).telefono; } catch (err) { toast(err.message, true); }
+        }
+        await mostrarAcceso(nuevo, clave, true);
         cargarConfig();
       }) },
       h('input', { name: 'nombre', placeholder: 'Nombre', required: true, style: 'max-width:180px' }),
       h('input', { name: 'usuario', placeholder: 'usuario', required: true, pattern: '[a-z0-9._\\-]{3,30}', style: 'max-width:160px' }),
+      h('input', { name: 'telefono', placeholder: 'WhatsApp (opcional)', inputmode: 'tel', style: 'max-width:170px' }),
       h('select', { name: 'rol', style: 'max-width:170px' }, h('option', { value: 'vendedor' }, 'Vendedor'), h('option', { value: 'admin' }, 'Gerencia/Admin')),
       h('button', { class: 'btn' }, '+ Agregar usuario'))),
   ];
@@ -1528,9 +1563,43 @@ const cargarConfig = intentar(async () => {
 
 // ---------- Configuración: líneas de WhatsApp ----------
 async function recargarLineas() { S.cfg.lineas = await api('GET', '/lineas'); renderFiltroLinea(); }
+// Acceso de un usuario: usuario + clave temporal, con opción de mandarlo por WhatsApp
+const telLindo = (t) => (t?.startsWith('549') && t.length === 13 ? `${t.slice(3, 7)} ${t.slice(7)}` : `+${t}`);
+async function mostrarAcceso(u, clave, nuevo = false) {
+  const msg = `Hola ${u.nombre.split(' ')[0]}! Este es tu acceso al panel de consultas de Náutica Aire Libre:\n\n${location.origin}\nUsuario: ${u.usuario}\nClave temporal: ${clave}\n\nAl entrar te va a pedir que elijas una clave nueva.`;
+  await dialogo({
+    titulo: nuevo ? `Usuario ${u.usuario} creado` : `Clave temporal de ${u.nombre}`,
+    cuerpo: [
+      h('p', null, 'Usuario: ', h('b', null, u.usuario)),
+      h('p', { class: 'secret' }, clave),
+      h('p', { class: 'small muted' }, 'La tiene que cambiar al primer ingreso. Esta clave no se vuelve a mostrar.'),
+      h('div', { class: 'row' },
+        u.telefono && h('a', { class: 'btn btn-good', href: `https://wa.me/${u.telefono}?text=${encodeURIComponent(msg)}`, target: '_blank', rel: 'noopener' }, 'Mandar por WhatsApp'),
+        h('button', { class: 'btn', type: 'button', onclick: async () => { await navigator.clipboard.writeText(msg); toast('Mensaje copiado.'); } }, 'Copiar mensaje')),
+    ].filter(Boolean),
+    ok: 'Listo', cancelar: null,
+  });
+}
+
+function tarjetaReparto() {
+  const modo = S.cfg.reparto || 'gerencia';
+  const cambiar = intentar(async (e) => {
+    const { modo: nuevo } = await api('PUT', '/admin/reparto', { modo: e.target.value });
+    S.cfg.reparto = nuevo; toast(nuevo === 'gerencia' ? 'Ahora gerencia asigna cada consulta.' : 'Las consultas se reparten solas.');
+    prepararPestanasReparto(); cargarConfig();
+  });
+  const opcion = (valor, titulo, desc) => h('label', { class: `reparto-op${modo === valor ? ' on' : ''}` },
+    h('input', { type: 'radio', name: 'reparto', value: valor, checked: modo === valor, onchange: cambiar }),
+    h('span', null, h('b', null, titulo), h('span', { class: 'small muted' }, desc)));
+  return h('div', { class: 'card' }, h('h3', null, 'Reparto de consultas'),
+    h('div', { class: 'reparto-ops' },
+      opcion('gerencia', 'Solo gerencia asigna', 'Las consultas nuevas quedan en "Sin asignar" y gerencia elige qué vendedor atiende a cada cliente. El cliente queda con ese vendedor: si vuelve a escribir, le llega directo a él. Los vendedores no ven las consultas sin asignar.'),
+      opcion('automatico', 'Automático', 'Cada consulta va al vendedor de su línea, de su zona o al que ya atendió a ese cliente. Si no hay ninguno, queda en "Sin tomar" y el primero que responde se la queda.')));
+}
+
 function tarjetaLineas() {
   const vendedores = () => S.cfg.usuarios.filter((u) => u.activo !== false);
-  const optsVend = (sel) => [h('option', { value: '' }, 'Sin vendedor (va a la bolsa)'), ...vendedores().map((u) => h('option', { value: u.id, selected: u.id === sel }, `${u.nombre}${u.rol === 'admin' ? ' (gerencia)' : ''}`))];
+  const optsVend = (sel) => [h('option', { value: '' }, repartoGerencia() ? 'Sin vendedor' : 'Sin vendedor (va a la bolsa)'), ...vendedores().map((u) => h('option', { value: u.id, selected: u.id === sel }, `${u.nombre}${u.rol === 'admin' ? ' (gerencia)' : ''}`))];
   const guardar = (x, campo) => intentar(async (e) => {
     const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
     await api('POST', '/admin/lineas', { id: x.id, [campo]: v });
@@ -1548,7 +1617,9 @@ function tarjetaLineas() {
   const fTel = h('input', { name: 'telefono', placeholder: '5493794000000', inputmode: 'numeric' });
   const fVen = h('select', { name: 'vendedor_id' }, optsVend(null));
   return h('div', { class: 'card' }, h('h3', null, 'Líneas de WhatsApp'),
-    h('p', { class: 'small muted' }, 'Un número por provincia. Cada consulta llega al vendedor de su línea (salvo que el cliente tenga vendedor fijo) y se responde siempre desde el mismo número. Gerencia la puede reasignar. Cuando un número nuevo recibe su primer mensaje, la línea aparece sola acá: ponele nombre y vendedor.'),
+    h('p', { class: 'small muted' }, repartoGerencia()
+      ? 'Un número por provincia. Cada consulta se responde siempre desde el número por el que entró. Con "Solo gerencia asigna", el vendedor de la línea no se usa para repartir: es solo de referencia. Cuando un número nuevo recibe su primer mensaje, la línea aparece sola acá.'
+      : 'Un número por provincia. Cada consulta llega al vendedor de su línea (salvo que el cliente tenga vendedor fijo) y se responde siempre desde el mismo número. Gerencia la puede reasignar. Cuando un número nuevo recibe su primer mensaje, la línea aparece sola acá: ponele nombre y vendedor.'),
     h('div', { id: 'lineas-lista', class: 'lineas-lista' }, ...filas()),
     h('details', { class: 'linea-nueva' }, h('summary', null, '+ Agregar línea'),
       h('form', { class: 'form-grid', onsubmit: intentar(async (e) => {

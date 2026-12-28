@@ -584,3 +584,13 @@ details.tabla-datos summary { cursor: pointer; color: var(--text-2); font-size: 
 /* Videollamada */
 .pasos-link { margin: .2rem 0 .6rem; padding-left: 1.2rem; display: grid; gap: .25rem; color: var(--text-2); }
 .in-video { min-width: 210px; font-size: .85rem; }
+
+/* Reparto de consultas */
+.reparto-ops { display: grid; gap: .6rem; }
+.reparto-op { display: grid; grid-template-columns: auto 1fr; gap: .7rem; align-items: start; padding: .8rem .9rem; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.reparto-op > span { display: grid; gap: .2rem; }
+.reparto-op.on { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 1px var(--primary) inset; }
+.reparto-op input { margin-top: .2rem; }
+.in-nombre { min-width: 170px; }
+.in-tel { min-width: 130px; }
+.in-rol { min-width: 150px; }
